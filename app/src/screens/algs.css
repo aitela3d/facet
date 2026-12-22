@@ -1,0 +1,19 @@
+.case-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(272px, 1fr)); gap: 12px }
+.case-card { display: flex; gap: 14px; padding: 12px; border: 1px solid var(--border); border-radius: var(--r); background: var(--surface); color: inherit; align-items: center; min-height: 104px; transition: border-color .14s; content-visibility: auto; contain-intrinsic-size: auto 108px }
+.case-card:hover { border-color: color-mix(in srgb, var(--text) 26%, var(--border)) }
+.case-pic { width: 74px; flex: none } .case-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px; align-self: stretch }
+.case-foot { margin-top: auto }
+.foundation { border: 2px solid var(--accent); border-radius: 18px; padding: 18px; display: flex; flex-direction: column; gap: 10px } .foundation .case-grid { margin-top: 6px }
+.rare > h2 { color: var(--muted) } .rare .case-card { background: transparent } .rare .case-pic { opacity: .6 } .rare .alg, .rare h3 { color: var(--muted) }
+.case { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 24px; align-items: start }
+.case-hero { display: flex; flex-direction: column; gap: 14px; padding: 26px 34px 20px } .case-left .seg { display: flex } .case-left .seg button { flex: 1; padding: 0 6px }
+.two-look { display: grid; grid-template-columns: 78px 1fr; gap: 16px; align-items: center; padding: 16px }
+.case-stats { display: grid; grid-template-columns: repeat(5, 1fr) }
+.attempts { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 0 24px } .attempts li { display: flex; align-items: center; gap: 12px; min-height: 40px; border-bottom: 1px solid var(--border) }
+.mini { width: 32px; height: 32px; display: grid; place-items: center; color: var(--muted); border-radius: 8px } .mini:hover { background: var(--hover); color: var(--text) } .mini .icon { width: 15px; height: 15px }
+@media (max-width: 759px) {
+  .case-grid { grid-template-columns: minmax(0, 1fr); gap: 10px } .foundation { padding: 14px 12px; margin: 0 -4px }
+  .case { grid-template-columns: minmax(0, 1fr); gap: 16px } .case-hero { padding: 18px; display: grid; grid-template-columns: 150px 1fr; align-items: center } .case-hero .center { text-align: left }
+  .mini { width: 44px; height: 44px } .attempts li { min-height: 46px } .alg.lg { font-size: 18px }
+  .page-head .seg { width: 100% }
+}

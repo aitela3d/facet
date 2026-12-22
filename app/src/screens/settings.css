@@ -1,0 +1,9 @@
+.set-row { flex-wrap: wrap } .set-row .grow { min-width: 180px } .block { display: block }
+.gems { display: flex; gap: 6px } .gems button { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 11px; border: 2px solid transparent; transition: border-color .14s } .gems button[aria-checked="true"] { border-color: var(--gem) } .gems svg { border-radius: 5px }
+[data-gem="ruby"] { --gem: #9B1B30 } [data-gem="sapphire"] { --gem: #1F3F9E } [data-gem="malachite"] { --gem: #0B6349 } [data-gem="tourmaline"] { --gem: #B83268 } [data-gem="amethyst"] { --gem: #5A2C8F }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { & [data-gem="ruby"] { --gem: #E35D72 } & [data-gem="sapphire"] { --gem: #7391F5 } & [data-gem="malachite"] { --gem: #3DB48C } & [data-gem="tourmaline"] { --gem: #F08CB0 } & [data-gem="amethyst"] { --gem: #AE85EA } } }
+:root[data-theme="dark"] { & [data-gem="ruby"] { --gem: #E35D72 } & [data-gem="sapphire"] { --gem: #7391F5 } & [data-gem="malachite"] { --gem: #3DB48C } & [data-gem="tourmaline"] { --gem: #F08CB0 } & [data-gem="amethyst"] { --gem: #AE85EA } }
+.sound > button:first-child { text-align: left; min-height: 44px } .sound + .sound { border-top: 1px solid var(--border) } .list > div[role="radiogroup"] { border-top: 1px solid var(--border) }
+.radio { width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid var(--muted); flex: none } [aria-checked="true"] > .radio { border: 6px solid var(--accent) }
+.sync-form { align-items: stretch; gap: 12px; padding-top: 16px; padding-bottom: 16px } .sync-form form { width: 100% }
+@media (max-width: 759px) { .gems button { width: 44px; height: 44px } .gems { gap: 4px; margin-left: -6px } .set-row:has(.seg) .seg { width: 100% } .sync-form form { flex-direction: column; align-items: stretch } }

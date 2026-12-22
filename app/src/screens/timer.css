@@ -1,0 +1,46 @@
+.timer-screen { min-height: 100%; display: flex; flex-direction: column; padding: 26px 36px 28px; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; touch-action: none; max-width: 1080px; margin: 0 auto }
+.timer-top { display: flex; flex-direction: column; gap: 10px }
+.timer-switches { display: flex; justify-content: flex-end; gap: 22px; color: var(--muted) } .timer-switches label { cursor: pointer }
+.scramble-box { display: grid; grid-template-columns: minmax(0, 1fr) 156px; gap: 32px; align-items: center; margin-top: 8px }
+.scramble { font: 550 23px/1.55 var(--mono); letter-spacing: -.01em; word-spacing: .22em; min-height: 2.9em; display: flex; align-items: center; text-wrap: balance }
+.scramble-net { aspect-ratio: 126 / 94 }
+.scramble-tools { margin-left: -11px }
+.timer-mid { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; min-height: 300px; padding: 12px 0 }
+.face { text-align: center; width: 100% }
+.digits { font-size: clamp(76px, 13.5vw, 176px); line-height: 1; font-weight: 600; letter-spacing: -.045em; white-space: nowrap; transition: color .12s }
+.face-label { font-size: 15px; color: var(--muted); min-height: 1.5em; margin-top: 14px; font-weight: 500 }
+.face.holding .digits, .face.holding .face-label { color: var(--hold) } .face.ready .digits, .face.ready .face-label { color: var(--ready) }
+.face.record .digits { color: var(--accent) } .face.words .digits { font-size: clamp(34px, 5vw, 60px); letter-spacing: -.02em; color: var(--muted) }
+.record-line { color: var(--accent); font-weight: 600; text-align: center }
+.after { display: flex; flex-direction: column; align-items: center; gap: 12px; min-height: 40px; width: 100% } .solve-tools { justify-content: center; gap: 8px } .solve-note { max-width: 50ch; text-align: center; overflow-wrap: anywhere }
+.timer-stats { display: grid; grid-template-columns: repeat(6, 1fr); border-top: 1px solid var(--border); padding-top: 18px }
+.stat { min-width: 0; text-align: center } .stat dt { color: var(--muted); font-size: 13px } .stat dd { font-size: 21px; font-weight: 600; letter-spacing: -.02em; line-height: 1.35 } .stat.hot dd { color: var(--accent) } .stat dd.stat-note { font-size: 12.5px; font-weight: 500; color: var(--muted); letter-spacing: 0 }
+
+.stages { width: min(520px, 100%); display: flex; flex-direction: column; gap: 10px; text-align: center; font-size: 14px }
+.stage-bar { display: flex; gap: 2px; height: 12px } .stage-bar span { border-radius: 3px; flex-basis: 0; min-width: 3px }
+.stage-bar [data-i="0"], .stage-name [data-i="0"] { background: color-mix(in srgb, var(--accent) 38%, var(--surface)) } .stage-bar [data-i="1"], .stage-name [data-i="1"] { background: var(--accent) }
+.stage-bar [data-i="2"], .stage-name [data-i="2"] { background: color-mix(in srgb, var(--accent) 62%, var(--surface)) } .stage-bar [data-i="3"], .stage-name [data-i="3"] { background: color-mix(in srgb, var(--accent) 62%, var(--text)) }
+.stage-list { display: grid; grid-template-columns: repeat(4, 1fr) } .stage-list > div { display: flex; flex-direction: column; line-height: 1.4 } .stage-list b { font-size: 16px } .stage-list .muted { font-size: 12.5px }
+.stage-name { display: inline-flex; gap: 6px; align-items: center; justify-content: center } .stage-name i { width: 8px; height: 8px; border-radius: 2px }
+.stage-goal { align-self: center; min-height: 32px; text-decoration: underline; text-decoration-color: var(--border); text-underline-offset: 3px }
+
+/* During a solve only the time is left on the screen. Nothing changes its place. */
+:root[data-timing] .hide-timing, :root[data-timing] .side, :root[data-timing] .tabs, :root[data-timing] .toast { visibility: hidden }
+:root[data-timing] .side { border-color: transparent } :root[data-timing] body { cursor: none; user-select: none; -webkit-user-select: none }
+
+/* Timer of one formula: on its card and in training */
+.pad { border: 1px solid var(--border); border-radius: var(--r); background: var(--surface); padding: 26px 16px 18px; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none }
+.pad .digits { font-size: clamp(56px, 8vw, 84px) } .pad .face-label { margin-top: 8px }
+.pad.off { opacity: .45 }
+
+@media (max-width: 759px) {
+  .timer-screen { height: 100%; min-height: 0; padding: calc(14px + var(--safe-t)) 16px 8px; overflow: hidden }
+  .timer-switches { justify-content: center; gap: 28px }
+  .scramble-box { grid-template-columns: minmax(0, 1fr); gap: 8px; justify-items: center; margin-top: 6px } .scramble { font-size: 19px; line-height: 1.45; text-align: center; min-height: 2.9em; justify-content: center }
+  .scramble-net { width: 118px } .scramble-tools { justify-content: center; margin: -4px 0 } .timer-top { gap: 6px }
+  .timer-mid { min-height: 0; gap: 8px; padding: 4px 0 } .digits { font-size: clamp(64px, 23vw, 96px) } .face-label { margin-top: 8px }
+  .timer-stats { grid-template-columns: repeat(3, 1fr); row-gap: 8px; padding-top: 10px } .stat dd { font-size: 18px; line-height: 1.25 } .stat dt { font-size: 12px }
+  .stages { gap: 6px; font-size: 13px } .stage-list b { font-size: 15px } .stage-goal { min-height: 28px; font-size: 12px }
+  .timer-screen:has(.stages) .scramble-net { width: 92px } .timer-screen:has(.stages) .face:is(.idle, .stopped) .face-label { display: none } .timer-screen:has(.stages) .face:is(.idle, .stopped) .digits { font-size: 64px }
+}
+@media (max-width: 759px) and (max-height: 700px) { .scramble-net, .timer-screen:has(.stages) .scramble-net { display: none } }

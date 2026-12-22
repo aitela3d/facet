@@ -1,0 +1,22 @@
+interface Handler { postMessage(m: unknown): Promise<unknown> }
+declare global {
+  interface Window {
+    webkit?: { messageHandlers?: { facet?: Handler } }
+    __facetPrefs?: unknown
+    __facetFlush?: () => Promise<unknown>
+  }
+}
+const handler = typeof window === 'undefined' ? undefined : window.webkit?.messageHandlers?.facet
+/** True inside the Mac app, where data lives in files and the sync key in the Keychain. */
+export const isMacApp = !!handler
+export const native = <T>(op: string, args: object = {}): Promise<T> => handler!.postMessage({ op, ...args }) as Promise<T>
+
+export const uuid = (): string => {
+  if (typeof crypto.randomUUID === 'function') return crypto.randomUUID()
+  // Plain http on the home network has no randomUUID.
+  const b = crypto.getRandomValues(new Uint8Array(16))
+  b[6] = (b[6]! & 15) | 64
+  b[8] = (b[8]! & 63) | 128
+  const h = [...b].map((x) => x.toString(16).padStart(2, '0')).join('')
+  return `${h.slice(0, 8)}-${h.slice(8, 12)}-${h.slice(12, 16)}-${h.slice(16, 20)}-${h.slice(20)}`
+}

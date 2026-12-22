@@ -1,0 +1,10 @@
+node_modules/
+dist/
+build/
+.DS_Store
+*.log
+test-results/
+playwright-report/
+.env*
+.shots/
+app/test-results/

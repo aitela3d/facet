@@ -1,0 +1,4303 @@
+{
+ "version": 1,
+ "note": "Generated and verified by exhaustive simulation. Do not edit by hand.",
+ "conventions": {
+  "facelets": "54 chars, face order URFDLB (Kociemba), letters = face colour; this is the state the case picture must show",
+  "colors": {
+   "U": "yellow",
+   "D": "white",
+   "F": "green",
+   "B": "blue",
+   "R": "orange",
+   "L": "red"
+  },
+  "arrows": "[from,to] indexes 0..8 on U face, row by row from the back-left corner"
+ },
+ "cases": [
+  {
+   "id": "oll-44",
+   "set": "OLL",
+   "number": 44,
+   "name": {
+    "ru": "OLL 44",
+    "en": "OLL 44"
+   },
+   "group": {
+    "ru": "Буква P",
+    "en": "P shape"
+   },
+   "order": 1,
+   "tier": "base",
+   "chance": "1/54",
+   "alg": "f R U R' U' f'",
+   "twoLook": {
+    "step": "oll-edges",
+    "chance": "1/2"
+   },
+   "blocks": [
+    "f R U R' U' f'"
+   ],
+   "moves": 6,
+   "setup": "f U R U' R' f'",
+   "facelets": "RFUBUURUUFRBRRRRRRFLLFFFFFFDDDDDDDDDUUULLLLLLLUBBBBBBB"
+  },
+  {
+   "id": "oll-45",
+   "set": "OLL",
+   "number": 45,
+   "name": {
+    "ru": "OLL 45",
+    "en": "OLL 45"
+   },
+   "group": {
+    "ru": "Буква T",
+    "en": "T shape"
+   },
+   "order": 2,
+   "tier": "base",
+   "chance": "1/54",
+   "alg": "F R U R' U' F'",
+   "twoLook": {
+    "step": "oll-edges",
+    "chance": "1/4"
+   },
+   "blocks": [
+    "F R U R' U' F'"
+   ],
+   "moves": 6,
+   "setup": "F U R U' R' F'",
+   "facelets": "RFUUUURRUFBBRRRRRRFULFFFFFFDDDDDDDDDULULLLLLLLUBBBBBBB"
+  },
+  {
+   "id": "oll-2",
+   "set": "OLL",
+   "number": 2,
+   "name": {
+    "ru": "OLL 2",
+    "en": "OLL 2"
+   },
+   "group": {
+    "ru": "Точка",
+    "en": "Dot"
+   },
+   "order": 3,
+   "tier": "base",
+   "chance": "1/54",
+   "alg": "F R U R' U' F' f R U R' U' f'",
+   "twoLook": {
+    "step": "oll-edges",
+    "chance": "1/8"
+   },
+   "blocks": [
+    "F R U R' U' F'",
+    "f R U R' U' f'"
+   ],
+   "moves": 12,
+   "setup": "f U R U' R' f' F U R U' R' F'",
+   "facelets": "BLRBUFFRRFUBRRRRRRLUUFFFFFFDDDDDDDDDUUULLLLLLUULBBBBBB"
+  },
+  {
+   "id": "oll-27",
+   "set": "OLL",
+   "number": 27,
+   "name": {
+    "ru": "Суна",
+    "en": "Sune"
+   },
+   "group": {
+    "ru": "Крест",
+    "en": "Cross"
+   },
+   "order": 4,
+   "tier": "base",
+   "chance": "1/54",
+   "alg": "R U R' U R U2 R'",
+   "twoLook": {
+    "step": "oll-corners",
+    "chance": "4/27"
+   },
+   "blocks": [
+    "R U R' U",
+    "R U2 R'"
+   ],
+   "moves": 7,
+   "setup": "R U2 R' U' R U' R'",
+   "facelets": "RUFUUUUULBBURRRRRRBFUFFFFFFDDDDDDDDDFRRLLLLLLLLUBBBBBB"
+  },
+  {
+   "id": "oll-26",
+   "set": "OLL",
+   "number": 26,
+   "name": {
+    "ru": "Антисуна",
+    "en": "Antisune"
+   },
+   "group": {
+    "ru": "Крест",
+    "en": "Cross"
+   },
+   "order": 5,
+   "tier": "base",
+   "chance": "1/54",
+   "alg": "R U2 R' U' R U' R'",
+   "twoLook": {
+    "step": "oll-corners",
+    "chance": "4/27"
+   },
+   "blocks": [
+    "R U2 R'",
+    "U' R U' R'"
+   ],
+   "moves": 7,
+   "setup": "R U R' U R U2 R'",
+   "facelets": "FUUUUURUBULLRRRRRRUFLFFFFFFDDDDDDDDDUBBLLLLLLFRRBBBBBB"
+  },
+  {
+   "id": "oll-24",
+   "set": "OLL",
+   "number": 24,
+   "name": {
+    "ru": "Хамелеон",
+    "en": "Chameleon"
+   },
+   "group": {
+    "ru": "Крест",
+    "en": "Cross"
+   },
+   "order": 6,
+   "tier": "base",
+   "chance": "1/54",
+   "alg": "r U R' U' r' F R F'",
+   "twoLook": {
+    "step": "oll-corners",
+    "chance": "4/27"
+   },
+   "blocks": [
+    "r U R' U'",
+    "r' F R F'"
+   ],
+   "moves": 8,
+   "setup": "F R' F' r U R U' r'",
+   "facelets": "FUUUUURUURRBRRRRRRUFFFFFFFFDDDDDDDDDLLBLLLLLLLBUBBBBBB"
+  },
+  {
+   "id": "oll-23",
+   "set": "OLL",
+   "number": 23,
+   "name": {
+    "ru": "Фары",
+    "en": "Headlights"
+   },
+   "group": {
+    "ru": "Крест",
+    "en": "Cross"
+   },
+   "order": 7,
+   "tier": "base",
+   "chance": "1/54",
+   "alg": "R2 D' R U2 R' D R U2 R",
+   "twoLook": {
+    "step": "oll-corners",
+    "chance": "4/27"
+   },
+   "blocks": [
+    "R2 D'",
+    "R U2 R'",
+    "D R U2 R"
+   ],
+   "moves": 9,
+   "setup": "R' U2 R' D' R U2 R' D R2",
+   "facelets": "RUBUUUUUUBRLRRRRRRFFRFFFFFFDDDDDDDDDFLLLLLLLLUBUBBBBBB"
+  },
+  {
+   "id": "oll-25",
+   "set": "OLL",
+   "number": 25,
+   "name": {
+    "ru": "Бабочка",
+    "en": "Bowtie"
+   },
+   "group": {
+    "ru": "Крест",
+    "en": "Cross"
+   },
+   "order": 8,
+   "tier": "base",
+   "chance": "1/54",
+   "alg": "F' r U R' U' r' F R",
+   "twoLook": {
+    "step": "oll-corners",
+    "chance": "4/27"
+   },
+   "blocks": [
+    "F'",
+    "r U R' U'",
+    "r' F R"
+   ],
+   "moves": 8,
+   "setup": "R' F' r U R U' r' F",
+   "facelets": "FUUUUUUUBRRBRRRRRRFFUFFFFFFDDDDDDDDDULLLLLLLLLBRBBBBBB"
+  },
+  {
+   "id": "oll-22",
+   "set": "OLL",
+   "number": 22,
+   "name": {
+    "ru": "Пи",
+    "en": "Pi"
+   },
+   "group": {
+    "ru": "Крест",
+    "en": "Cross"
+   },
+   "order": 9,
+   "tier": "base",
+   "chance": "1/54",
+   "alg": "R U2 R2 U' R2 U' R2 U2 R",
+   "twoLook": {
+    "step": "oll-corners",
+    "chance": "4/27"
+   },
+   "blocks": [
+    "R U2",
+    "R2 U' R2 U'",
+    "R2 U2 R"
+   ],
+   "moves": 9,
+   "setup": "R' U2 R2 U R2 U R2 U2 R'",
+   "facelets": "FULUUUBULBRFRRRRRRRBUFFFFFFDDDDDDDDDUFULLLLLLULRBBBBBB"
+  },
+  {
+   "id": "oll-21",
+   "set": "OLL",
+   "number": 21,
+   "name": {
+    "ru": "H",
+    "en": "H"
+   },
+   "group": {
+    "ru": "Крест",
+    "en": "Cross"
+   },
+   "order": 10,
+   "tier": "base",
+   "chance": "1/108",
+   "alg": "R U2 R' U' R U R' U' R U' R'",
+   "twoLook": {
+    "step": "oll-corners",
+    "chance": "2/27"
+   },
+   "blocks": [
+    "R U2 R'",
+    "U' R U R'",
+    "U' R U' R'"
+   ],
+   "moves": 11,
+   "setup": "R U R' U R U' R' U R U2 R'",
+   "facelets": "LURUUULURFBBRRRRRRUFUFFFFFFDDDDDDDDDBRFLLLLLLULUBBBBBB"
+  },
+  {
+   "id": "oll-33",
+   "set": "OLL",
+   "number": 33,
+   "name": {
+    "ru": "OLL 33",
+    "en": "OLL 33"
+   },
+   "group": {
+    "ru": "Буква T",
+    "en": "T shape"
+   },
+   "order": 11,
+   "tier": "main",
+   "chance": "1/54",
+   "alg": "R U R' U' R' F R F'",
+   "blocks": [
+    "R U R' U'",
+    "R' F R F'"
+   ],
+   "moves": 8,
+   "setup": "F R' F' R U R U' R'",
+   "facelets": "FFUUUURRURBBRRRRRRUUFFFFFFFDDDDDDDDDLLBLLLLLLLUUBBBBBB"
+  },
+  {
+   "id": "oll-37",
+   "set": "OLL",
+   "number": 37,
+   "name": {
+    "ru": "OLL 37",
+    "en": "OLL 37"
+   },
+   "group": {
+    "ru": "Рыбка",
+    "en": "Fish"
+   },
+   "order": 12,
+   "tier": "main",
+   "chance": "1/54",
+   "alg": "F R' F' R U R U' R'",
+   "blocks": [
+    "F R' F' R",
+    "U R U' R'"
+   ],
+   "moves": 8,
+   "setup": "R U R' U' R' F R F'",
+   "facelets": "UUFUUFBBURUURRRRRRUUFFFFFFFDDDDDDDDDBLLLLLLLLLRRBBBBBB"
+  },
+  {
+   "id": "oll-48",
+   "set": "OLL",
+   "number": 48,
+   "name": {
+    "ru": "OLL 48",
+    "en": "OLL 48"
+   },
+   "group": {
+    "ru": "Буква L",
+    "en": "L shape"
+   },
+   "order": 13,
+   "tier": "main",
+   "chance": "1/54",
+   "alg": "F R U R' U' R U R' U' F'",
+   "blocks": [
+    "F",
+    "R U R' U'",
+    "R U R' U'",
+    "F'"
+   ],
+   "moves": 10,
+   "setup": "F U R U' R' U R U' R' F'",
+   "facelets": "BURUUFFBRFUBRRRRRRLUUFFFFFFDDDDDDDDDULULLLLLLURLBBBBBB"
+  },
+  {
+   "id": "oll-51",
+   "set": "OLL",
+   "number": 51,
+   "name": {
+    "ru": "OLL 51",
+    "en": "OLL 51"
+   },
+   "group": {
+    "ru": "Линия",
+    "en": "Line"
+   },
+   "order": 14,
+   "tier": "main",
+   "chance": "1/54",
+   "alg": "f R U R' U' R U R' U' f'",
+   "blocks": [
+    "f",
+    "R U R' U'",
+    "R U R' U'",
+    "f'"
+   ],
+   "moves": 10,
+   "setup": "f U R U' R' U R U' R' f'",
+   "facelets": "BLRUUUFBRFRBRRRRRRLUUFFFFFFDDDDDDDDDUFULLLLLLUULBBBBBB"
+  },
+  {
+   "id": "oll-6",
+   "set": "OLL",
+   "number": 6,
+   "name": {
+    "ru": "OLL 6",
+    "en": "OLL 6"
+   },
+   "group": {
+    "ru": "Квадрат",
+    "en": "Square"
+   },
+   "order": 15,
+   "tier": "main",
+   "chance": "1/54",
+   "alg": "r U2 R' U' R U' r'",
+   "blocks": [
+    "r U2",
+    "R' U' R U'",
+    "r'"
+   ],
+   "moves": 7,
+   "setup": "r U R' U R U2 r'",
+   "facelets": "FUUFUURRBULLRRRRRRUULFFFFFFDDDDDDDDDUUBLLLLLLFBRBBBBBB"
+  },
+  {
+   "id": "oll-5",
+   "set": "OLL",
+   "number": 5,
+   "name": {
+    "ru": "OLL 5",
+    "en": "OLL 5"
+   },
+   "group": {
+    "ru": "Квадрат",
+    "en": "Square"
+   },
+   "order": 16,
+   "tier": "main",
+   "chance": "1/54",
+   "alg": "r' U2 R U R' U r",
+   "blocks": [
+    "r' U2",
+    "R U R' U",
+    "r"
+   ],
+   "moves": 7,
+   "setup": "r' U' R U' R' U2 r",
+   "facelets": "RRFBUUBUULLURRRRRRRFBFFFFFFDDDDDDDDDFUULLLLLLLUUBBBBBB"
+  },
+  {
+   "id": "oll-7",
+   "set": "OLL",
+   "number": 7,
+   "name": {
+    "ru": "OLL 7",
+    "en": "OLL 7"
+   },
+   "group": {
+    "ru": "Молния",
+    "en": "Lightning bolt"
+   },
+   "order": 17,
+   "tier": "main",
+   "chance": "1/54",
+   "alg": "r U R' U R U2 r'",
+   "blocks": [
+    "r U R' U",
+    "R U2 r'"
+   ],
+   "moves": 7,
+   "setup": "r U2 R' U' R U' r'",
+   "facelets": "RUFUUFULLBUURRRRRRBUUFFFFFFDDDDDDDDDFRRLLLLLLLBUBBBBBB"
+  },
+  {
+   "id": "oll-8",
+   "set": "OLL",
+   "number": 8,
+   "name": {
+    "ru": "OLL 8",
+    "en": "OLL 8"
+   },
+   "group": {
+    "ru": "Молния",
+    "en": "Lightning bolt"
+   },
+   "order": 18,
+   "tier": "main",
+   "chance": "1/54",
+   "alg": "r' U' R U' R' U2 r",
+   "blocks": [
+    "r' U' R U'",
+    "R' U2 r"
+   ],
+   "moves": 7,
+   "setup": "r' U2 R U R' U r",
+   "facelets": "ULLUUBRUBUUFRRRRRRUFLFFFFFFDDDDDDDDDRRBLLLLLLUUFBBBBBB"
+  },
+  {
+   "id": "oll-43",
+   "set": "OLL",
+   "number": 43,
+   "name": {
+    "ru": "OLL 43",
+    "en": "OLL 43"
+   },
+   "group": {
+    "ru": "Буква P",
+    "en": "P shape"
+   },
+   "order": 19,
+   "tier": "main",
+   "chance": "1/54",
+   "alg": "R' U' F' U F R",
+   "blocks": [
+    "R' U' F' U F R"
+   ],
+   "moves": 6,
+   "setup": "R' F' U' F U R",
+   "facelets": "UUUUULBRBRUFRRRRRRUUUFFFFFFDDDDDDDDDFFLLLLLLLRBLBBBBBB"
+  },
+  {
+   "id": "oll-31",
+   "set": "OLL",
+   "number": 31,
+   "name": {
+    "ru": "OLL 31",
+    "en": "OLL 31"
+   },
+   "group": {
+    "ru": "Буква P",
+    "en": "P shape"
+   },
+   "order": 20,
+   "tier": "main",
+   "chance": "1/54",
+   "alg": "R' U' F U R U' R' F' R",
+   "blocks": [
+    "R' U' F",
+    "U R U' R'",
+    "F' R"
+   ],
+   "moves": 9,
+   "setup": "R' F R U R' U' F' U R",
+   "facelets": "BUUBUULFURRBRRRRRRUUFFFFFFFDDDDDDDDDRUFLLLLLLLLUBBBBBB"
+  },
+  {
+   "id": "oll-9",
+   "set": "OLL",
+   "number": 9,
+   "name": {
+    "ru": "OLL 9",
+    "en": "OLL 9"
+   },
+   "group": {
+    "ru": "Рыбка",
+    "en": "Fish"
+   },
+   "order": 21,
+   "tier": "main",
+   "chance": "1/54",
+   "alg": "R U R' U' R' F R2 U R' U' F'",
+   "blocks": [
+    "R U R' U'",
+    "R' F",
+    "R2 U R' U'",
+    "F'"
+   ],
+   "moves": 11,
+   "setup": "F U R U' R2 F' R U R U' R'",
+   "facelets": "FURUUFBBUFUBRRRRRRUULFFFFFFDDDDDDDDDULLLLLLLLURRBBBBBB"
+  },
+  {
+   "id": "oll-10",
+   "set": "OLL",
+   "number": 10,
+   "name": {
+    "ru": "OLL 10",
+    "en": "OLL 10"
+   },
+   "group": {
+    "ru": "Рыбка",
+    "en": "Fish"
+   },
+   "order": 22,
+   "tier": "main",
+   "chance": "1/54",
+   "alg": "R U R' U R' F R F' R U2 R'",
+   "blocks": [
+    "R U R' U",
+    "R' F R F'",
+    "R U2 R'"
+   ],
+   "moves": 11,
+   "setup": "R U2 R' F R' F' R U' R U' R'",
+   "facelets": "BBUUURRUFLUBRRRRRRFFUFFFFFFDDDDDDDDDRLULLLLLLLUUBBBBBB"
+  },
+  {
+   "id": "oll-35",
+   "set": "OLL",
+   "number": 35,
+   "name": {
+    "ru": "OLL 35",
+    "en": "OLL 35"
+   },
+   "group": {
+    "ru": "Рыбка",
+    "en": "Fish"
+   },
+   "order": 23,
+   "tier": "main",
+   "chance": "1/54",
+   "alg": "R U2 R' R' F R F' R U2 R'",
+   "blocks": [
+    "R U2 R'",
+    "R' F R F'",
+    "R U2 R'"
+   ],
+   "moves": 10,
+   "setup": "R U2 R' F R' F' R R U2 R'",
+   "facelets": "URRBUUBUUBLURRRRRRUFRFFFFFFDDDDDDDDDFULLLLLLLFULBBBBBB"
+  },
+  {
+   "id": "oll-28",
+   "set": "OLL",
+   "number": 28,
+   "name": {
+    "ru": "OLL 28",
+    "en": "OLL 28"
+   },
+   "group": {
+    "ru": "Углы готовы",
+    "en": "All corners oriented"
+   },
+   "order": 24,
+   "tier": "main",
+   "chance": "1/54",
+   "alg": "r U R' U' M U R U' R'",
+   "blocks": [
+    "r U R' U'",
+    "M",
+    "U R U' R'"
+   ],
+   "moves": 9,
+   "setup": "R U R' U' M' U R U' r'",
+   "facelets": "UUUUUFUBURURRRRRRRFUFFFFFFFDDDDDDDDDLLLLLLLLLBRBBBBBBB"
+  },
+  {
+   "id": "oll-46",
+   "set": "OLL",
+   "number": 46,
+   "name": {
+    "ru": "OLL 46",
+    "en": "OLL 46"
+   },
+   "group": {
+    "ru": "Буква C",
+    "en": "C shape"
+   },
+   "order": 25,
+   "tier": "main",
+   "chance": "1/54",
+   "alg": "R' U' R' F R F' U R",
+   "blocks": [
+    "R' U'",
+    "R' F R F'",
+    "U R"
+   ],
+   "moves": 8,
+   "setup": "R' U' F R' F' R U R",
+   "facelets": "UULFULUULUUURRRRRRRRFFFFFFFDDDDDDDDDBUFLLLLLLBBRBBBBBB"
+  },
+  {
+   "id": "oll-40",
+   "set": "OLL",
+   "number": 40,
+   "name": {
+    "ru": "OLL 40",
+    "en": "OLL 40"
+   },
+   "group": {
+    "ru": "Молния",
+    "en": "Lightning bolt"
+   },
+   "order": 26,
+   "tier": "main",
+   "chance": "1/54",
+   "alg": "R' F R U R' U' F' U R",
+   "blocks": [
+    "R' F",
+    "R U R' U'",
+    "F' U R"
+   ],
+   "moves": 9,
+   "setup": "R' U' F U R U' R' F' R",
+   "facelets": "ULBUUUFFURRLRRRRRRLUFFFFFFFDDDDDDDDDBBULLLLLLUURBBBBBB"
+  },
+  {
+   "id": "oll-39",
+   "set": "OLL",
+   "number": 39,
+   "name": {
+    "ru": "OLL 39",
+    "en": "OLL 39"
+   },
+   "group": {
+    "ru": "Молния",
+    "en": "Lightning bolt"
+   },
+   "order": 27,
+   "tier": "main",
+   "chance": "1/54",
+   "alg": "L F' L' U' L U F U' L'",
+   "blocks": [
+    "L F'",
+    "L' U' L U",
+    "F U' L'"
+   ],
+   "moves": 9,
+   "setup": "L U F' U' L' U L F L'",
+   "facelets": "BRUUUUUFFUBBRRRRRRFURFFFFFFDDDDDDDDDRLLLLLLLLLUUBBBBBB"
+  },
+  {
+   "id": "oll-38",
+   "set": "OLL",
+   "number": 38,
+   "name": {
+    "ru": "OLL 38",
+    "en": "OLL 38"
+   },
+   "group": {
+    "ru": "Буква W",
+    "en": "W shape"
+   },
+   "order": 28,
+   "tier": "main",
+   "chance": "1/54",
+   "alg": "R U R' U R U' R' U' R' F R F'",
+   "blocks": [
+    "R U R' U",
+    "R U' R' U'",
+    "R' F R F'"
+   ],
+   "moves": 12,
+   "setup": "F R' F' R U R U R' U' R U' R'",
+   "facelets": "RUUUUFURLUURRRRRRRLUFFFFFFFDDDDDDDDDFBBLLLLLLBLUBBBBBB"
+  },
+  {
+   "id": "oll-36",
+   "set": "OLL",
+   "number": 36,
+   "name": {
+    "ru": "OLL 36",
+    "en": "OLL 36"
+   },
+   "group": {
+    "ru": "Буква W",
+    "en": "W shape"
+   },
+   "order": 29,
+   "tier": "main",
+   "chance": "1/54",
+   "alg": "L' U' L U' L' U L U L F' L' F",
+   "blocks": [
+    "L' U' L U'",
+    "L' U L U",
+    "L F' L' F"
+   ],
+   "moves": 12,
+   "setup": "F' L F L' U' L' U' L U L' U L",
+   "facelets": "UULFUURLUBBFRRRRRRFURFFFFFFDDDDDDDDDLUULLLLLLURBBBBBBB"
+  },
+  {
+   "id": "oll-41",
+   "set": "OLL",
+   "number": 41,
+   "name": {
+    "ru": "OLL 41",
+    "en": "OLL 41"
+   },
+   "group": {
+    "ru": "Неуклюжая",
+    "en": "Awkward"
+   },
+   "order": 30,
+   "tier": "main",
+   "chance": "1/54",
+   "alg": "R U R' U R U2 R' F R U R' U' F'",
+   "blocks": [
+    "R U R' U",
+    "R U2 R'",
+    "F R U R' U' F'"
+   ],
+   "moves": 13,
+   "setup": "F U R U' R' F' R U2 R' U' R U' R'",
+   "facelets": "FUFUUFURUBURRRRRRRLURFFFFFFDDDDDDDDDLBBLLLLLLULUBBBBBB"
+  },
+  {
+   "id": "oll-42",
+   "set": "OLL",
+   "number": 42,
+   "name": {
+    "ru": "OLL 42",
+    "en": "OLL 42"
+   },
+   "group": {
+    "ru": "Неуклюжая",
+    "en": "Awkward"
+   },
+   "order": 31,
+   "tier": "main",
+   "chance": "1/54",
+   "alg": "R' U' R U' R' U2 R F R U R' U' F'",
+   "blocks": [
+    "R' U' R U'",
+    "R' U2 R",
+    "F R U R' U' F'"
+   ],
+   "moves": 13,
+   "setup": "F U R U' R' F' R' U2 R U R' U R",
+   "facelets": "UFUUURBUBRUFRRRRRRULUFFFFFFDDDDDDDDDFBLLLLLLLRULBBBBBB"
+  },
+  {
+   "id": "oll-47",
+   "set": "OLL",
+   "number": 47,
+   "name": {
+    "ru": "OLL 47",
+    "en": "OLL 47"
+   },
+   "group": {
+    "ru": "Буква L",
+    "en": "L shape"
+   },
+   "order": 32,
+   "tier": "main",
+   "chance": "1/54",
+   "alg": "F' L' U' L U L' U' L U F",
+   "blocks": [
+    "F'",
+    "L' U' L U",
+    "L' U' L U",
+    "F"
+   ],
+   "moves": 10,
+   "setup": "F' U' L' U L U' L' U L F",
+   "facelets": "LUBFUULBFURURRRRRRUURFFFFFFDDDDDDDDDBUFLLLLLLRLUBBBBBB"
+  },
+  {
+   "id": "oll-32",
+   "set": "OLL",
+   "number": 32,
+   "name": {
+    "ru": "OLL 32",
+    "en": "OLL 32"
+   },
+   "group": {
+    "ru": "Буква P",
+    "en": "P shape"
+   },
+   "order": 33,
+   "tier": "main",
+   "chance": "1/54",
+   "alg": "S R U R' U' R' F R f'",
+   "blocks": [
+    "S",
+    "R U R' U'",
+    "R' F R f'"
+   ],
+   "moves": 9,
+   "setup": "f R' F' R U R U' R' S'",
+   "facelets": "FFUBUURUURRBRRRRRRULFFFFFFFDDDDDDDDDLUBLLLLLLLUUBBBBBB"
+  },
+  {
+   "id": "oll-34",
+   "set": "OLL",
+   "number": 34,
+   "name": {
+    "ru": "OLL 34",
+    "en": "OLL 34"
+   },
+   "group": {
+    "ru": "Буква C",
+    "en": "C shape"
+   },
+   "order": 34,
+   "tier": "main",
+   "chance": "1/54",
+   "alg": "R U R2 U' R' F R U R U' F'",
+   "blocks": [
+    "R U R2 U'",
+    "R' F R U",
+    "R U' F'"
+   ],
+   "moves": 11,
+   "setup": "F U R' U' R' F' R U R2 U' R'",
+   "facelets": "RFFUUUURURBURRRRRRLUFFFFFFFDDDDDDDDDULBLLLLLLLUBBBBBBB"
+  },
+  {
+   "id": "oll-52",
+   "set": "OLL",
+   "number": 52,
+   "name": {
+    "ru": "OLL 52",
+    "en": "OLL 52"
+   },
+   "group": {
+    "ru": "Линия",
+    "en": "Line"
+   },
+   "order": 35,
+   "tier": "main",
+   "chance": "1/54",
+   "alg": "R' F' U' F U' R U R' U R",
+   "blocks": [
+    "R' F' U' F",
+    "U' R U R'",
+    "U R"
+   ],
+   "moves": 10,
+   "setup": "R' U' R U' R' U F' U F R",
+   "facelets": "RUBLURRUFLULRRRRRRFFUFFFFFFDDDDDDDDDUUULLLLLLUBBBBBBBB"
+  },
+  {
+   "id": "oll-14",
+   "set": "OLL",
+   "number": 14,
+   "name": {
+    "ru": "OLL 14",
+    "en": "OLL 14"
+   },
+   "group": {
+    "ru": "Ход конём",
+    "en": "Knight move"
+   },
+   "order": 36,
+   "tier": "main",
+   "chance": "1/54",
+   "alg": "R' F R U R' F' R F U' F'",
+   "blocks": [
+    "R' F R U",
+    "R' F' R",
+    "F U' F'"
+   ],
+   "moves": 10,
+   "setup": "F U F' R' F R U' R' F' R",
+   "facelets": "RFLUUUBRURBFRRRRRRUUFFFFFFFDDDDDDDDDULLLLLLLLUUBBBBBBB"
+  },
+  {
+   "id": "oll-13",
+   "set": "OLL",
+   "number": 13,
+   "name": {
+    "ru": "OLL 13",
+    "en": "OLL 13"
+   },
+   "group": {
+    "ru": "Ход конём",
+    "en": "Knight move"
+   },
+   "order": 37,
+   "tier": "main",
+   "chance": "1/54",
+   "alg": "F U R U' R2 F' R U R U' R'",
+   "blocks": [
+    "F U R U'",
+    "R2 F' R U",
+    "R U' R'"
+   ],
+   "moves": 11,
+   "setup": "R U R' U' R' F R2 U R' U' F'",
+   "facelets": "FFBUUUURLBBURRRRRRRUUFFFFFFDDDDDDDDDLLFLLLLLLRUUBBBBBB"
+  },
+  {
+   "id": "oll-16",
+   "set": "OLL",
+   "number": 16,
+   "name": {
+    "ru": "OLL 16",
+    "en": "OLL 16"
+   },
+   "group": {
+    "ru": "Ход конём",
+    "en": "Knight move"
+   },
+   "order": 38,
+   "tier": "main",
+   "chance": "1/54",
+   "alg": "r U r' R U R' U' r U' r'",
+   "blocks": [
+    "r U r'",
+    "R U R' U'",
+    "r U' r'"
+   ],
+   "moves": 10,
+   "setup": "r U r' U R U' R' r U' r'",
+   "facelets": "FFUUUURRBUBLRRRRRRUULFFFFFFDDDDDDDDDULBLLLLLLFURBBBBBB"
+  },
+  {
+   "id": "oll-15",
+   "set": "OLL",
+   "number": 15,
+   "name": {
+    "ru": "OLL 15",
+    "en": "OLL 15"
+   },
+   "group": {
+    "ru": "Ход конём",
+    "en": "Knight move"
+   },
+   "order": 39,
+   "tier": "main",
+   "chance": "1/54",
+   "alg": "r' U' r R' U' R U r' U r",
+   "blocks": [
+    "r' U' r",
+    "R' U' R U",
+    "r' U r"
+   ],
+   "moves": 10,
+   "setup": "r' U' r U' R' U R r' U r",
+   "facelets": "RRFUUUBBULFURRRRRRRUBFFFFFFDDDDDDDDDFLULLLLLLLUUBBBBBB"
+  },
+  {
+   "id": "oll-11",
+   "set": "OLL",
+   "number": 11,
+   "name": {
+    "ru": "OLL 11",
+    "en": "OLL 11"
+   },
+   "group": {
+    "ru": "Молния",
+    "en": "Lightning bolt"
+   },
+   "order": 40,
+   "tier": "main",
+   "chance": "1/54",
+   "alg": "r U R' U R' F R F' R U2 r'",
+   "blocks": [
+    "r U R' U",
+    "R' F R F'",
+    "R U2 r'"
+   ],
+   "moves": 11,
+   "setup": "r U2 R' F R' F' R U' R U' r'",
+   "facelets": "BUUUURRFFLUBRRRRRRFUUFFFFFFDDDDDDDDDRLULLLLLLLBUBBBBBB"
+  },
+  {
+   "id": "oll-12",
+   "set": "OLL",
+   "number": 12,
+   "name": {
+    "ru": "OLL 12",
+    "en": "OLL 12"
+   },
+   "group": {
+    "ru": "Молния",
+    "en": "Lightning bolt"
+   },
+   "order": 41,
+   "tier": "main",
+   "chance": "1/54",
+   "alg": "F R U R' U' F' U F R U R' U' F'",
+   "blocks": [
+    "F R U R' U' F'",
+    "U",
+    "F R U R' U' F'"
+   ],
+   "moves": 13,
+   "setup": "F U R U' R' F' U' F U R U' R' F'",
+   "facelets": "LLUFUUFURUBBRRRRRRURBFFFFFFDDDDDDDDDUURLLLLLLLUFBBBBBB"
+  },
+  {
+   "id": "oll-29",
+   "set": "OLL",
+   "number": 29,
+   "name": {
+    "ru": "OLL 29",
+    "en": "OLL 29"
+   },
+   "group": {
+    "ru": "Неуклюжая",
+    "en": "Awkward"
+   },
+   "order": 42,
+   "tier": "main",
+   "chance": "1/54",
+   "alg": "R U R' U' R U' R' F' U' F R U R'",
+   "blocks": [
+    "R U R' U'",
+    "R U' R'",
+    "F' U' F",
+    "R U R'"
+   ],
+   "moves": 13,
+   "setup": "R U' R' F' U F R U R' U R U' R'",
+   "facelets": "RUUUUFRRUFUBRRRRRRUULFFFFFFDDDDDDDDDFLBLLLLLLLBUBBBBBB"
+  },
+  {
+   "id": "oll-30",
+   "set": "OLL",
+   "number": 30,
+   "name": {
+    "ru": "OLL 30",
+    "en": "OLL 30"
+   },
+   "group": {
+    "ru": "Неуклюжая",
+    "en": "Awkward"
+   },
+   "order": 43,
+   "tier": "main",
+   "chance": "1/54",
+   "alg": "F R' F R2 U' R' U' R U R' F2",
+   "blocks": [
+    "F R' F R2",
+    "U' R' U' R",
+    "U R' F2"
+   ],
+   "moves": 11,
+   "setup": "F2 R U' R' U R U R2 F' R F'",
+   "facelets": "LULUUFUBUBUURRRRRRRURFFFFFFDDDDDDDDDURFLLLLLLBLFBBBBBB"
+  },
+  {
+   "id": "oll-49",
+   "set": "OLL",
+   "number": 49,
+   "name": {
+    "ru": "OLL 49",
+    "en": "OLL 49"
+   },
+   "group": {
+    "ru": "Буква L",
+    "en": "L shape"
+   },
+   "order": 44,
+   "tier": "main",
+   "chance": "1/54",
+   "alg": "r U' r2 U r2 U r2 U' r",
+   "blocks": [
+    "r U' r2 U",
+    "r2 U r2",
+    "U' r"
+   ],
+   "moves": 9,
+   "setup": "r' U r2 U' r2 U' r2 U r'",
+   "facelets": "FULBUUBLLBRFRRRRRRRUUFFFFFFDDDDDDDDDUUULLLLLLUFRBBBBBB"
+  },
+  {
+   "id": "oll-50",
+   "set": "OLL",
+   "number": 50,
+   "name": {
+    "ru": "OLL 50",
+    "en": "OLL 50"
+   },
+   "group": {
+    "ru": "Буква L",
+    "en": "L shape"
+   },
+   "order": 45,
+   "tier": "main",
+   "chance": "1/54",
+   "alg": "r' U r2 U' r2 U' r2 U r'",
+   "blocks": [
+    "r' U r2 U'",
+    "r2 U' r2",
+    "U r'"
+   ],
+   "moves": 9,
+   "setup": "r U' r2 U r2 U r2 U' r",
+   "facelets": "FLLFUUBULBRFRRRRRRRBUFFFFFFDDDDDDDDDUUULLLLLLUURBBBBBB"
+  },
+  {
+   "id": "oll-53",
+   "set": "OLL",
+   "number": 53,
+   "name": {
+    "ru": "OLL 53",
+    "en": "OLL 53"
+   },
+   "group": {
+    "ru": "Буква L",
+    "en": "L shape"
+   },
+   "order": 46,
+   "tier": "main",
+   "chance": "1/54",
+   "alg": "r' U' R U' R' U R U' R' U2 r",
+   "blocks": [
+    "r' U' R U'",
+    "R' U R U'",
+    "R' U2 r"
+   ],
+   "moves": 11,
+   "setup": "r' U2 R U R' U' R U R' U r",
+   "facelets": "BRBBUUFUFULURRRRRRLFRFFFFFFDDDDDDDDDUUULLLLLLRULBBBBBB"
+  },
+  {
+   "id": "oll-54",
+   "set": "OLL",
+   "number": 54,
+   "name": {
+    "ru": "OLL 54",
+    "en": "OLL 54"
+   },
+   "group": {
+    "ru": "Буква L",
+    "en": "L shape"
+   },
+   "order": 47,
+   "tier": "main",
+   "chance": "1/54",
+   "alg": "r U R' U R U' R' U R U2 r'",
+   "blocks": [
+    "r U R' U",
+    "R U' R' U",
+    "R U2 r'"
+   ],
+   "moves": 11,
+   "setup": "r U2 R' U' R U R' U' R U' r'",
+   "facelets": "BUBFUUFRFULURRRRRRLURFFFFFFDDDDDDDDDUUULLLLLLRBLBBBBBB"
+  },
+  {
+   "id": "oll-3",
+   "set": "OLL",
+   "number": 3,
+   "name": {
+    "ru": "OLL 3",
+    "en": "OLL 3"
+   },
+   "group": {
+    "ru": "Точка",
+    "en": "Dot"
+   },
+   "order": 48,
+   "tier": "main",
+   "chance": "1/54",
+   "alg": "f R U R' U' f' U' F R U R' U' F'",
+   "blocks": [
+    "f R U R' U' f'",
+    "U'",
+    "F R U R' U' F'"
+   ],
+   "moves": 13,
+   "setup": "F U R U' R' F' U f U R U' R' f'",
+   "facelets": "BBRLUFLRUFUURRRRRRBULFFFFFFDDDDDDDDDRUULLLLLLFUUBBBBBB"
+  },
+  {
+   "id": "oll-4",
+   "set": "OLL",
+   "number": 4,
+   "name": {
+    "ru": "OLL 4",
+    "en": "OLL 4"
+   },
+   "group": {
+    "ru": "Точка",
+    "en": "Dot"
+   },
+   "order": 49,
+   "tier": "main",
+   "chance": "1/54",
+   "alg": "f R U R' U' f' U F R U R' U' F'",
+   "blocks": [
+    "f R U R' U' f'",
+    "U",
+    "F R U R' U' F'"
+   ],
+   "moves": 13,
+   "setup": "F U R U' R' F' U' f U R U' R' f'",
+   "facelets": "LLUBURFFRUUBRRRRRRUUBFFFFFFDDDDDDDDDUURLLLLLLLUFBBBBBB"
+  },
+  {
+   "id": "oll-17",
+   "set": "OLL",
+   "number": 17,
+   "name": {
+    "ru": "OLL 17",
+    "en": "OLL 17"
+   },
+   "group": {
+    "ru": "Точка",
+    "en": "Dot"
+   },
+   "order": 50,
+   "tier": "main",
+   "chance": "1/54",
+   "alg": "R U R' U R' F R F' U2 R' F R F'",
+   "blocks": [
+    "R U R' U",
+    "R' F R F'",
+    "U2",
+    "R' F R F'"
+   ],
+   "moves": 13,
+   "setup": "F R' F' R U2 F R' F' R U' R U' R'",
+   "facelets": "UBFFULFRULURRRRRRRLUBFFFFFFDDDDDDDDDBUULLLLLLUURBBBBBB"
+  },
+  {
+   "id": "oll-19",
+   "set": "OLL",
+   "number": 19,
+   "name": {
+    "ru": "OLL 19",
+    "en": "OLL 19"
+   },
+   "group": {
+    "ru": "Точка",
+    "en": "Dot"
+   },
+   "order": 51,
+   "tier": "main",
+   "chance": "1/54",
+   "alg": "M U R U R' U' M' R' F R F'",
+   "blocks": [
+    "M U",
+    "R U R' U'",
+    "M'",
+    "R' F R F'"
+   ],
+   "moves": 11,
+   "setup": "F R' F' R M U R U' R' U' M'",
+   "facelets": "ULUFUBFRRUUFRRRRRRLUBFFFFFFDDDDDDDDDLUULLLLLLRUBBBBBBB"
+  },
+  {
+   "id": "oll-18",
+   "set": "OLL",
+   "number": 18,
+   "name": {
+    "ru": "OLL 18",
+    "en": "OLL 18"
+   },
+   "group": {
+    "ru": "Точка",
+    "en": "Dot"
+   },
+   "order": 52,
+   "tier": "main",
+   "chance": "1/54",
+   "alg": "r U R' U R U2 r2 U' R U' R' U2 r",
+   "blocks": [
+    "r U R' U",
+    "R U2 r2",
+    "U' R U' R'",
+    "U2 r"
+   ],
+   "moves": 13,
+   "setup": "r' U2 R U R' U r2 U2 R' U' R U' r'",
+   "facelets": "ULUBUFLRRFURRRRRRRUUUFFFFFFDDDDDDDDDLUFLLLLLLBUBBBBBBB"
+  },
+  {
+   "id": "oll-57",
+   "set": "OLL",
+   "number": 57,
+   "name": {
+    "ru": "OLL 57",
+    "en": "OLL 57"
+   },
+   "group": {
+    "ru": "Углы готовы",
+    "en": "All corners oriented"
+   },
+   "order": 53,
+   "tier": "rare",
+   "chance": "1/108",
+   "alg": "R U R' U' M' U R U' r'",
+   "blocks": [
+    "R U R' U'",
+    "M'",
+    "U R U' r'"
+   ],
+   "moves": 9,
+   "setup": "r U R' U' M U R U' R'",
+   "facelets": "UFUUUUURURBRRRRRRRFUFFFFFFFDDDDDDDDDLLLLLLLLLBUBBBBBBB"
+  },
+  {
+   "id": "oll-56",
+   "set": "OLL",
+   "number": 56,
+   "name": {
+    "ru": "OLL 56",
+    "en": "OLL 56"
+   },
+   "group": {
+    "ru": "Линия",
+    "en": "Line"
+   },
+   "order": 54,
+   "tier": "rare",
+   "chance": "1/108",
+   "alg": "r U r' U R U' R' U R U' R' r U' r'",
+   "blocks": [
+    "r U r'",
+    "U R U' R'",
+    "U R U' R'",
+    "r U' r'"
+   ],
+   "moves": 14,
+   "setup": "r U r' R U R' U' R U R' U' r U' r'",
+   "facelets": "BFBUUUFRFUBURRRRRRLURFFFFFFDDDDDDDDDULULLLLLLRULBBBBBB"
+  },
+  {
+   "id": "oll-55",
+   "set": "OLL",
+   "number": 55,
+   "name": {
+    "ru": "OLL 55",
+    "en": "OLL 55"
+   },
+   "group": {
+    "ru": "Линия",
+    "en": "Line"
+   },
+   "order": 55,
+   "tier": "rare",
+   "chance": "1/108",
+   "alg": "R' F R U R U' R2 F' R2 U' R' U R U R'",
+   "blocks": [
+    "R' F R U",
+    "R U' R2 F'",
+    "R2 U' R' U",
+    "R U R'"
+   ],
+   "moves": 15,
+   "setup": "R U' R' U' R U R2 F R2 U R' U' R' F' R",
+   "facelets": "FFBUUUFRBRLLRRRRRRUUUFFFFFFDDDDDDDDDLBRLLLLLLUUUBBBBBB"
+  },
+  {
+   "id": "oll-1",
+   "set": "OLL",
+   "number": 1,
+   "name": {
+    "ru": "OLL 1",
+    "en": "OLL 1"
+   },
+   "group": {
+    "ru": "Точка",
+    "en": "Dot"
+   },
+   "order": 56,
+   "tier": "rare",
+   "chance": "1/108",
+   "alg": "R U2 R' R' F R F' U2 R' F R F'",
+   "blocks": [
+    "R U2 R'",
+    "R' F R F'",
+    "U2",
+    "R' F R F'"
+   ],
+   "moves": 12,
+   "setup": "F R' F' R U2 F R' F' R R U2 R'",
+   "facelets": "BLFBUFRRRUUURRRRRRFUBFFFFFFDDDDDDDDDUUULLLLLLLULBBBBBB"
+  },
+  {
+   "id": "oll-20",
+   "set": "OLL",
+   "number": 20,
+   "name": {
+    "ru": "OLL 20",
+    "en": "OLL 20"
+   },
+   "group": {
+    "ru": "Углы готовы",
+    "en": "All corners oriented"
+   },
+   "order": 57,
+   "tier": "rare",
+   "chance": "1/216",
+   "alg": "M U R U R' U' M2 U R U' r'",
+   "blocks": [
+    "M U",
+    "R U R' U'",
+    "M2",
+    "U R U' r'"
+   ],
+   "moves": 11,
+   "setup": "r U R' U' M2 U R U' R' U' M'",
+   "facelets": "ULUFUBURUFUFRRRRRRLULFFFFFFDDDDDDDDDBUBLLLLLLRURBBBBBB"
+  },
+  {
+   "id": "pll-t",
+   "set": "PLL",
+   "number": 1,
+   "name": {
+    "ru": "T",
+    "en": "T"
+   },
+   "group": {
+    "ru": "Соседние углы и рёбра",
+    "en": "Adjacent corners and edges"
+   },
+   "order": 1,
+   "tier": "base",
+   "chance": "1/18",
+   "alg": "R U R' U' R' F R2 U' R' U' R U R' F'",
+   "arrows": [
+    [
+     2,
+     8
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     5,
+     3
+    ],
+    [
+     8,
+     2
+    ]
+   ],
+   "twoLook": {
+    "step": "pll-corners",
+    "chance": "2/3"
+   },
+   "blocks": [
+    "R U R' U'",
+    "R' F R2",
+    "U' R' U' R",
+    "U R' F'"
+   ],
+   "moves": 14,
+   "setup": "F R U' R' U R U R2 F' R U R U' R'",
+   "facelets": "UUUUUUUUUBLFRRRRRRFFRFFFFFFDDDDDDDDDLRLLLLLLLRBBBBBBBB"
+  },
+  {
+   "id": "pll-y",
+   "set": "PLL",
+   "number": 2,
+   "name": {
+    "ru": "Y",
+    "en": "Y"
+   },
+   "group": {
+    "ru": "Диагональные углы и рёбра",
+    "en": "Diagonal corners and edges"
+   },
+   "order": 2,
+   "tier": "base",
+   "chance": "1/18",
+   "alg": "F R U' R' U' R U R' F' R U R' U' R' F R F'",
+   "arrows": [
+    [
+     0,
+     8
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     8,
+     0
+    ]
+   ],
+   "twoLook": {
+    "step": "pll-corners",
+    "chance": "1/6"
+   },
+   "blocks": [
+    "F",
+    "R U' R' U'",
+    "R U R' F'",
+    "R U R' U'",
+    "R' F R F'"
+   ],
+   "moves": 17,
+   "setup": "F R' F' R U R U' R' F R U' R' U R U R' F'",
+   "facelets": "UUUUUUUUULRRRRRRRRFFBFFFFFFDDDDDDDDDRBLLLLLLLBLFBBBBBB"
+  },
+  {
+   "id": "pll-ua",
+   "set": "PLL",
+   "number": 3,
+   "name": {
+    "ru": "Ua",
+    "en": "Ua"
+   },
+   "group": {
+    "ru": "Только рёбра",
+    "en": "Edges only"
+   },
+   "order": 3,
+   "tier": "base",
+   "chance": "1/18",
+   "alg": "M2 U M U2 M' U M2",
+   "arrows": [
+    [
+     3,
+     7
+    ],
+    [
+     5,
+     3
+    ],
+    [
+     7,
+     5
+    ]
+   ],
+   "twoLook": {
+    "step": "pll-edges",
+    "chance": "1/3"
+   },
+   "blocks": [
+    "M2 U M U2 M' U M2"
+   ],
+   "moves": 7,
+   "setup": "M2 U' M U2 M' U' M2",
+   "facelets": "UUUUUUUUURLRRRRRRRFRFFFFFFFDDDDDDDDDLFLLLLLLLBBBBBBBBB"
+  },
+  {
+   "id": "pll-ub",
+   "set": "PLL",
+   "number": 4,
+   "name": {
+    "ru": "Ub",
+    "en": "Ub"
+   },
+   "group": {
+    "ru": "Только рёбра",
+    "en": "Edges only"
+   },
+   "order": 4,
+   "tier": "base",
+   "chance": "1/18",
+   "alg": "M2 U' M U2 M' U' M2",
+   "arrows": [
+    [
+     3,
+     5
+    ],
+    [
+     5,
+     7
+    ],
+    [
+     7,
+     3
+    ]
+   ],
+   "twoLook": {
+    "step": "pll-edges",
+    "chance": "1/3"
+   },
+   "blocks": [
+    "M2 U' M U2 M' U' M2"
+   ],
+   "moves": 7,
+   "setup": "M2 U M U2 M' U M2",
+   "facelets": "UUUUUUUUURFRRRRRRRFLFFFFFFFDDDDDDDDDLRLLLLLLLBBBBBBBBB"
+  },
+  {
+   "id": "pll-z",
+   "set": "PLL",
+   "number": 5,
+   "name": {
+    "ru": "Z",
+    "en": "Z"
+   },
+   "group": {
+    "ru": "Только рёбра",
+    "en": "Edges only"
+   },
+   "order": 5,
+   "tier": "base",
+   "chance": "1/36",
+   "alg": "M' U M2 U M2 U M' U2 M2",
+   "arrows": [
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     7
+    ],
+    [
+     2,
+     8
+    ],
+    [
+     6,
+     0
+    ],
+    [
+     7,
+     1
+    ],
+    [
+     8,
+     6
+    ]
+   ],
+   "twoLook": {
+    "step": "pll-edges",
+    "chance": "1/6"
+   },
+   "blocks": [
+    "M' U",
+    "M2 U",
+    "M2 U",
+    "M' U2 M2"
+   ],
+   "moves": 9,
+   "setup": "M2 U2 M U' M2 U' M2 U' M",
+   "facelets": "UUUUUUUUUFRFRRRRRRLBLFFFFFFDDDDDDDDDBLBLLLLLLRFRBBBBBB"
+  },
+  {
+   "id": "pll-h",
+   "set": "PLL",
+   "number": 6,
+   "name": {
+    "ru": "H",
+    "en": "H"
+   },
+   "group": {
+    "ru": "Только рёбра",
+    "en": "Edges only"
+   },
+   "order": 6,
+   "tier": "base",
+   "chance": "1/72",
+   "alg": "M2 U M2 U2 M2 U M2",
+   "arrows": [
+    [
+     1,
+     7
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     5,
+     3
+    ],
+    [
+     7,
+     1
+    ]
+   ],
+   "twoLook": {
+    "step": "pll-edges",
+    "chance": "1/12"
+   },
+   "blocks": [
+    "M2 U M2 U2 M2 U M2"
+   ],
+   "moves": 7,
+   "setup": "M2 U' M2 U2 M2 U' M2",
+   "facelets": "UUUUUUUUURLRRRRRRRFBFFFFFFFDDDDDDDDDLRLLLLLLLBFBBBBBBB"
+  },
+  {
+   "id": "pll-jb",
+   "set": "PLL",
+   "number": 7,
+   "name": {
+    "ru": "Jb",
+    "en": "Jb"
+   },
+   "group": {
+    "ru": "Соседние углы и рёбра",
+    "en": "Adjacent corners and edges"
+   },
+   "order": 7,
+   "tier": "main",
+   "chance": "1/18",
+   "alg": "R U R' F' R U R' U' R' F R2 U' R'",
+   "arrows": [
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     5
+    ],
+    [
+     2,
+     6
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     5,
+     3
+    ],
+    [
+     6,
+     0
+    ]
+   ],
+   "blocks": [
+    "R U R' F'",
+    "R U R' U'",
+    "R' F R2 U' R'"
+   ],
+   "moves": 13,
+   "setup": "R U R2 F' R U R U' R' F R U' R'",
+   "facelets": "UUUUUUUUURLLRRRRRRLFFFFFFFFDDDDDDDDDBBBLLLLLLFRRBBBBBB"
+  },
+  {
+   "id": "pll-ja",
+   "set": "PLL",
+   "number": 8,
+   "name": {
+    "ru": "Ja",
+    "en": "Ja"
+   },
+   "group": {
+    "ru": "Соседние углы и рёбра",
+    "en": "Adjacent corners and edges"
+   },
+   "order": 8,
+   "tier": "main",
+   "chance": "1/18",
+   "alg": "x R2 F R F' R U2 r' U r U2 x'",
+   "arrows": [
+    [
+     1,
+     5
+    ],
+    [
+     2,
+     8
+    ],
+    [
+     5,
+     1
+    ],
+    [
+     8,
+     2
+    ]
+   ],
+   "blocks": [
+    "x",
+    "R2 F R F'",
+    "R U2 r'",
+    "U r U2",
+    "x'"
+   ],
+   "moves": 10,
+   "setup": "x U2 r' U' r U2 R' F R' F' R2 x'",
+   "facelets": "UUUUUUUUUBBFRRRRRRFFRFFFFFFDDDDDDDDDLLLLLLLLLRRBBBBBBB"
+  },
+  {
+   "id": "pll-aa",
+   "set": "PLL",
+   "number": 9,
+   "name": {
+    "ru": "Aa",
+    "en": "Aa"
+   },
+   "group": {
+    "ru": "Только углы",
+    "en": "Corners only"
+   },
+   "order": 9,
+   "tier": "main",
+   "chance": "1/18",
+   "alg": "x R' U R' D2 R U' R' D2 R2 x'",
+   "arrows": [
+    [
+     0,
+     2
+    ],
+    [
+     2,
+     8
+    ],
+    [
+     8,
+     0
+    ]
+   ],
+   "blocks": [
+    "x",
+    "R' U R'",
+    "D2",
+    "R U' R'",
+    "D2 R2 x'"
+   ],
+   "moves": 9,
+   "setup": "x R2 D2 R U R' D2 R U' R x'",
+   "facelets": "UUUUUUUUULRFRRRRRRFFBFFFFFFDDDDDDDDDBLLLLLLLLRBRBBBBBB"
+  },
+  {
+   "id": "pll-ab",
+   "set": "PLL",
+   "number": 10,
+   "name": {
+    "ru": "Ab",
+    "en": "Ab"
+   },
+   "group": {
+    "ru": "Только углы",
+    "en": "Corners only"
+   },
+   "order": 10,
+   "tier": "main",
+   "chance": "1/18",
+   "alg": "x R2 D2 R U R' D2 R U' R x'",
+   "arrows": [
+    [
+     0,
+     8
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     8,
+     2
+    ]
+   ],
+   "blocks": [
+    "x R2 D2",
+    "R U R'",
+    "D2",
+    "R U' R",
+    "x'"
+   ],
+   "moves": 9,
+   "setup": "x R' U R' D2 R U' R' D2 R2 x'",
+   "facelets": "UUUUUUUUUBRBRRRRRRFFRFFFFFFDDDDDDDDDRLLLLLLLLLBFBBBBBB"
+  },
+  {
+   "id": "pll-rb",
+   "set": "PLL",
+   "number": 11,
+   "name": {
+    "ru": "Rb",
+    "en": "Rb"
+   },
+   "group": {
+    "ru": "Соседние углы и рёбра",
+    "en": "Adjacent corners and edges"
+   },
+   "order": 11,
+   "tier": "main",
+   "chance": "1/18",
+   "alg": "R' U2 R U2 R' F R U R' U' R' F' R2",
+   "arrows": [
+    [
+     0,
+     8
+    ],
+    [
+     1,
+     5
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     5,
+     3
+    ],
+    [
+     6,
+     0
+    ],
+    [
+     8,
+     6
+    ]
+   ],
+   "blocks": [
+    "R' U2 R U2",
+    "R' F R U R' U'",
+    "R' F' R2"
+   ],
+   "moves": 13,
+   "setup": "R2 F R U R U' R' F' R U2 R' U2 R",
+   "facelets": "UUUUUUUUUFLRRRRRRRLFLFFFFFFDDDDDDDDDRBBLLLLLLBRFBBBBBB"
+  },
+  {
+   "id": "pll-ra",
+   "set": "PLL",
+   "number": 12,
+   "name": {
+    "ru": "Ra",
+    "en": "Ra"
+   },
+   "group": {
+    "ru": "Соседние углы и рёбра",
+    "en": "Adjacent corners and edges"
+   },
+   "order": 12,
+   "tier": "main",
+   "chance": "1/18",
+   "alg": "R U' R' U' R U R D R' U' R D' R' U2 R'",
+   "arrows": [
+    [
+     0,
+     2
+    ],
+    [
+     2,
+     6
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     5,
+     7
+    ],
+    [
+     6,
+     0
+    ],
+    [
+     7,
+     3
+    ]
+   ],
+   "blocks": [
+    "R U' R' U'",
+    "R U R D",
+    "R' U' R D'",
+    "R' U2 R'"
+   ],
+   "moves": 15,
+   "setup": "R U2 R D R' U R D' R' U' R' U R U R'",
+   "facelets": "UUUUUUUUURFLRRRRRRLLFFFFFFFDDDDDDDDDBRBLLLLLLFBRBBBBBB"
+  },
+  {
+   "id": "pll-f",
+   "set": "PLL",
+   "number": 13,
+   "name": {
+    "ru": "F",
+    "en": "F"
+   },
+   "group": {
+    "ru": "Соседние углы и рёбра",
+    "en": "Adjacent corners and edges"
+   },
+   "order": 13,
+   "tier": "main",
+   "chance": "1/18",
+   "alg": "R' U' F' R U R' U' R' F R2 U' R' U' R U R' U R",
+   "arrows": [
+    [
+     1,
+     7
+    ],
+    [
+     2,
+     8
+    ],
+    [
+     7,
+     1
+    ],
+    [
+     8,
+     2
+    ]
+   ],
+   "blocks": [
+    "R' U' F'",
+    "R U R' U'",
+    "R' F R2",
+    "U' R' U' R",
+    "U R' U R"
+   ],
+   "moves": 18,
+   "setup": "R' U' R U' R' U R U R2 F' R U R U' R' F U R",
+   "facelets": "UUUUUUUUUBRFRRRRRRFBRFFFFFFDDDDDDDDDLLLLLLLLLRFBBBBBBB"
+  },
+  {
+   "id": "pll-v",
+   "set": "PLL",
+   "number": 14,
+   "name": {
+    "ru": "V",
+    "en": "V"
+   },
+   "group": {
+    "ru": "Диагональные углы и рёбра",
+    "en": "Diagonal corners and edges"
+   },
+   "order": 14,
+   "tier": "main",
+   "chance": "1/18",
+   "alg": "R' U R' U' y R' F' R2 U' R' U R' F R F y'",
+   "arrows": [
+    [
+     0,
+     8
+    ],
+    [
+     1,
+     5
+    ],
+    [
+     5,
+     1
+    ],
+    [
+     8,
+     0
+    ]
+   ],
+   "blocks": [
+    "R' U R' U'",
+    "y",
+    "R' F' R2 U'",
+    "R' U R' F",
+    "R F",
+    "y'"
+   ],
+   "moves": 14,
+   "setup": "y F' R' F' R U' R U R2 F R y' U R U' R",
+   "facelets": "UUUUUUUUULBRRRRRRRFFBFFFFFFDDDDDDDDDRLLLLLLLLBRFBBBBBB"
+  },
+  {
+   "id": "pll-ga",
+   "set": "PLL",
+   "number": 15,
+   "name": {
+    "ru": "Ga",
+    "en": "Ga"
+   },
+   "group": {
+    "ru": "G-перестановки",
+    "en": "G permutations"
+   },
+   "order": 15,
+   "tier": "main",
+   "chance": "1/18",
+   "alg": "R2 U R' U R' U' R U' R2 U' D R' U R D'",
+   "arrows": [
+    [
+     1,
+     7
+    ],
+    [
+     2,
+     8
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     5,
+     3
+    ],
+    [
+     7,
+     5
+    ],
+    [
+     8,
+     2
+    ]
+   ],
+   "blocks": [
+    "R2 U R' U",
+    "R' U' R U'",
+    "R2",
+    "U' D",
+    "R' U R D'"
+   ],
+   "moves": 15,
+   "setup": "D R' U' R D' U R2 U R' U R U' R U' R2",
+   "facelets": "UUUUUUUUUBLFRRRRRRFRRFFFFFFDDDDDDDDDLBLLLLLLLRFBBBBBBB"
+  },
+  {
+   "id": "pll-gb",
+   "set": "PLL",
+   "number": 16,
+   "name": {
+    "ru": "Gb",
+    "en": "Gb"
+   },
+   "group": {
+    "ru": "G-перестановки",
+    "en": "G permutations"
+   },
+   "order": 16,
+   "tier": "main",
+   "chance": "1/18",
+   "alg": "R' U' R U D' R2 U R' U R U' R U' R2 D",
+   "arrows": [
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     8
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     5,
+     7
+    ],
+    [
+     7,
+     1
+    ],
+    [
+     8,
+     2
+    ]
+   ],
+   "blocks": [
+    "R' U' R",
+    "U D'",
+    "R2 U R' U",
+    "R U' R U'",
+    "R2 D"
+   ],
+   "moves": 15,
+   "setup": "D' R2 U R' U R' U' R U' R2 D U' R' U R",
+   "facelets": "UUUUUUUUUBFFRRRRRRFBRFFFFFFDDDDDDDDDLRLLLLLLLRLBBBBBBB"
+  },
+  {
+   "id": "pll-gc",
+   "set": "PLL",
+   "number": 17,
+   "name": {
+    "ru": "Gc",
+    "en": "Gc"
+   },
+   "group": {
+    "ru": "G-перестановки",
+    "en": "G permutations"
+   },
+   "order": 17,
+   "tier": "main",
+   "chance": "1/18",
+   "alg": "R2 U' R U' R U R' U R2 U D' R U' R' D",
+   "arrows": [
+    [
+     1,
+     5
+    ],
+    [
+     2,
+     8
+    ],
+    [
+     3,
+     7
+    ],
+    [
+     5,
+     3
+    ],
+    [
+     7,
+     1
+    ],
+    [
+     8,
+     2
+    ]
+   ],
+   "blocks": [
+    "R2 U' R U'",
+    "R U R' U",
+    "R2",
+    "U D'",
+    "R U' R' D"
+   ],
+   "moves": 15,
+   "setup": "D' R U R' D U' R2 U' R U' R' U R' U R2",
+   "facelets": "UUUUUUUUUBLFRRRRRRFBRFFFFFFDDDDDDDDDLFLLLLLLLRRBBBBBBB"
+  },
+  {
+   "id": "pll-gd",
+   "set": "PLL",
+   "number": 18,
+   "name": {
+    "ru": "Gd",
+    "en": "Gd"
+   },
+   "group": {
+    "ru": "G-перестановки",
+    "en": "G permutations"
+   },
+   "order": 18,
+   "tier": "main",
+   "chance": "1/18",
+   "alg": "R U R' U' D R2 U' R U' R' U R' U R2 D'",
+   "arrows": [
+    [
+     1,
+     7
+    ],
+    [
+     2,
+     8
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     5,
+     1
+    ],
+    [
+     7,
+     3
+    ],
+    [
+     8,
+     2
+    ]
+   ],
+   "blocks": [
+    "R U R'",
+    "U' D",
+    "R2 U' R U'",
+    "R' U R' U",
+    "R2 D'"
+   ],
+   "moves": 15,
+   "setup": "D R2 U' R U' R U R' U R2 D' U R U' R'",
+   "facelets": "UUUUUUUUUBBFRRRRRRFLRFFFFFFDDDDDDDDDLRLLLLLLLRFBBBBBBB"
+  },
+  {
+   "id": "pll-e",
+   "set": "PLL",
+   "number": 19,
+   "name": {
+    "ru": "E",
+    "en": "E"
+   },
+   "group": {
+    "ru": "Только углы",
+    "en": "Corners only"
+   },
+   "order": 19,
+   "tier": "rare",
+   "chance": "1/36",
+   "alg": "x' R U' R' D R U R' D' R U R' D R U' R' D' x",
+   "arrows": [
+    [
+     0,
+     6
+    ],
+    [
+     2,
+     8
+    ],
+    [
+     6,
+     0
+    ],
+    [
+     8,
+     2
+    ]
+   ],
+   "blocks": [
+    "x'",
+    "R U' R' D",
+    "R U R' D'",
+    "R U R' D",
+    "R U' R' D'",
+    "x"
+   ],
+   "moves": 16,
+   "setup": "x' D R U R' D' R U' R' D R U' R' D' R U R' x",
+   "facelets": "UUUUUUUUUBRFRRRRRRLFRFFFFFFDDDDDDDDDFLBLLLLLLRBLBBBBBB"
+  },
+  {
+   "id": "pll-na",
+   "set": "PLL",
+   "number": 20,
+   "name": {
+    "ru": "Na",
+    "en": "Na"
+   },
+   "group": {
+    "ru": "Диагональные углы и рёбра",
+    "en": "Diagonal corners and edges"
+   },
+   "order": 20,
+   "tier": "rare",
+   "chance": "1/72",
+   "alg": "R U R' U R U R' F' R U R' U' R' F R2 U' R' U2 R U' R'",
+   "arrows": [
+    [
+     2,
+     6
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     5,
+     3
+    ],
+    [
+     6,
+     2
+    ]
+   ],
+   "blocks": [
+    "R U R' U",
+    "R U R' F'",
+    "R U R' U'",
+    "R' F R2 U' R'",
+    "U2 R U' R'"
+   ],
+   "moves": 21,
+   "setup": "R U R' U2 R U R2 F' R U R U' R' F R U' R' U' R U' R'",
+   "facelets": "UUUUUUUUURLLRRRRRRBFFFFFFFFDDDDDDDDDLRRLLLLLLFBBBBBBBB"
+  },
+  {
+   "id": "pll-nb",
+   "set": "PLL",
+   "number": 21,
+   "name": {
+    "ru": "Nb",
+    "en": "Nb"
+   },
+   "group": {
+    "ru": "Диагональные углы и рёбра",
+    "en": "Diagonal corners and edges"
+   },
+   "order": 21,
+   "tier": "rare",
+   "chance": "1/72",
+   "alg": "R' U R U' R' F' U' F R U R' F R' F' R U' R",
+   "arrows": [
+    [
+     0,
+     8
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     5,
+     3
+    ],
+    [
+     8,
+     0
+    ]
+   ],
+   "blocks": [
+    "R' U R U'",
+    "R' F' U' F",
+    "R U R' F",
+    "R' F' R U' R"
+   ],
+   "moves": 17,
+   "setup": "R' U R' F R F' R U' R' F' U F R U R' U' R",
+   "facelets": "UUUUUUUUULLRRRRRRRFFBFFFFFFDDDDDDDDDRRLLLLLLLBBFBBBBBB"
+  },
+  {
+   "id": "f2l-1",
+   "set": "F2L",
+   "number": 1,
+   "name": {
+    "ru": "F2L 1",
+    "en": "F2L 1"
+   },
+   "group": {
+    "ru": "Прямые вставки",
+    "en": "Basic inserts"
+   },
+   "order": 1,
+   "tier": "base",
+   "chance": "4/150",
+   "alg": "R U R'",
+   "corner": {
+    "pos": [
+     1,
+     1,
+     1
+    ],
+    "whiteFaces": "R"
+   },
+   "edge": {
+    "pos": [
+     0,
+     1,
+     -1
+    ],
+    "frontColorFaces": "U"
+   },
+   "blocks": [
+    "R U R'"
+   ],
+   "moves": 3,
+   "setup": "R U' R'",
+   "facelets": "FFUUUUUURDRRFRRFRRLLFFFUFFUDDLDDDDDDUBBLLLLLLBRRBBBBBB"
+  },
+  {
+   "id": "f2l-2",
+   "set": "F2L",
+   "number": 2,
+   "name": {
+    "ru": "F2L 2",
+    "en": "F2L 2"
+   },
+   "group": {
+    "ru": "Прямые вставки",
+    "en": "Basic inserts"
+   },
+   "order": 2,
+   "tier": "base",
+   "chance": "4/150",
+   "alg": "U R U' R'",
+   "corner": {
+    "pos": [
+     1,
+     1,
+     1
+    ],
+    "whiteFaces": "F"
+   },
+   "edge": {
+    "pos": [
+     1,
+     1,
+     0
+    ],
+    "frontColorFaces": "U"
+   },
+   "blocks": [
+    "U",
+    "R U' R'"
+   ],
+   "moves": 4,
+   "setup": "R U R' U'",
+   "facelets": "UULUUFUUFRRUBRRURRFFDFFUFFFDDRDDDDDDBLLLLLLLLBRRBBBBBB"
+  },
+  {
+   "id": "f2l-3",
+   "set": "F2L",
+   "number": 3,
+   "name": {
+    "ru": "F2L 3",
+    "en": "F2L 3"
+   },
+   "group": {
+    "ru": "Прямые вставки",
+    "en": "Basic inserts"
+   },
+   "order": 3,
+   "tier": "base",
+   "chance": "4/150",
+   "alg": "F R' F' R",
+   "corner": {
+    "pos": [
+     1,
+     1,
+     1
+    ],
+    "whiteFaces": "R"
+   },
+   "edge": {
+    "pos": [
+     0,
+     1,
+     1
+    ],
+    "frontColorFaces": "F"
+   },
+   "blocks": [
+    "F R' F' R"
+   ],
+   "moves": 4,
+   "setup": "R' F R F'",
+   "facelets": "UUFUUFBRRDUURRRRRRRFFFFUFFUDDFDDDDDDLLULLLLLLLBBBBBBBB"
+  },
+  {
+   "id": "f2l-4",
+   "set": "F2L",
+   "number": 4,
+   "name": {
+    "ru": "F2L 4",
+    "en": "F2L 4"
+   },
+   "group": {
+    "ru": "Прямые вставки",
+    "en": "Basic inserts"
+   },
+   "order": 4,
+   "tier": "base",
+   "chance": "4/150",
+   "alg": "F' U' F",
+   "corner": {
+    "pos": [
+     1,
+     1,
+     1
+    ],
+    "whiteFaces": "F"
+   },
+   "edge": {
+    "pos": [
+     -1,
+     1,
+     0
+    ],
+    "frontColorFaces": "L"
+   },
+   "blocks": [
+    "F' U' F"
+   ],
+   "moves": 3,
+   "setup": "F' U F",
+   "facelets": "RUURUUUUFRBBURRURRFFDFFRFFRDDBDDDDDDFFLLLLLLLLLUBBBBBB"
+  },
+  {
+   "id": "f2l-5",
+   "set": "F2L",
+   "number": 5,
+   "name": {
+    "ru": "F2L 5",
+    "en": "F2L 5"
+   },
+   "group": {
+    "ru": "Уголок и ребро сверху",
+    "en": "Corner and edge on top"
+   },
+   "order": 5,
+   "tier": "main",
+   "chance": "4/150",
+   "alg": "R U2 R' U' R U R'",
+   "corner": {
+    "pos": [
+     1,
+     1,
+     1
+    ],
+    "whiteFaces": "U"
+   },
+   "edge": {
+    "pos": [
+     1,
+     1,
+     0
+    ],
+    "frontColorFaces": "U"
+   },
+   "blocks": [
+    "R U2 R'",
+    "U'",
+    "R U R'"
+   ],
+   "moves": 7,
+   "setup": "R U' R' U R U2 R'",
+   "facelets": "UUFUUFRUDFRRLRRLRRUBRFFUFFUDDBDDDDDDFFBLLLLLLURLBBBBBB"
+  },
+  {
+   "id": "f2l-6",
+   "set": "F2L",
+   "number": 6,
+   "name": {
+    "ru": "F2L 6",
+    "en": "F2L 6"
+   },
+   "group": {
+    "ru": "Уголок и ребро сверху",
+    "en": "Corner and edge on top"
+   },
+   "order": 6,
+   "tier": "main",
+   "chance": "4/150",
+   "alg": "R U' R' U2 R U R'",
+   "corner": {
+    "pos": [
+     1,
+     1,
+     1
+    ],
+    "whiteFaces": "U"
+   },
+   "edge": {
+    "pos": [
+     -1,
+     1,
+     0
+    ],
+    "frontColorFaces": "U"
+   },
+   "blocks": [
+    "R U' R'",
+    "U2",
+    "R U R'"
+   ],
+   "moves": 7,
+   "setup": "R U' R' U2 R U R'",
+   "facelets": "UUUFUUUUDFBBLRRFRRFFRFFUFFRDDUDDDDDDBRLLLLLLLLRRBBBBBB"
+  },
+  {
+   "id": "f2l-7",
+   "set": "F2L",
+   "number": 7,
+   "name": {
+    "ru": "F2L 7",
+    "en": "F2L 7"
+   },
+   "group": {
+    "ru": "Уголок и ребро сверху",
+    "en": "Corner and edge on top"
+   },
+   "order": 7,
+   "tier": "main",
+   "chance": "4/150",
+   "alg": "U' R U R' U R U R'",
+   "corner": {
+    "pos": [
+     1,
+     1,
+     1
+    ],
+    "whiteFaces": "R"
+   },
+   "edge": {
+    "pos": [
+     -1,
+     1,
+     0
+    ],
+    "frontColorFaces": "U"
+   },
+   "blocks": [
+    "U'",
+    "R U R'",
+    "U",
+    "R U R'"
+   ],
+   "moves": 8,
+   "setup": "R U' R' U' R U' R' U",
+   "facelets": "UUBFUUFURDFLBRRURRLLFFFUFFFDDRDDDDDDBRULLLLLLURRBBBBBB"
+  },
+  {
+   "id": "f2l-8",
+   "set": "F2L",
+   "number": 8,
+   "name": {
+    "ru": "F2L 8",
+    "en": "F2L 8"
+   },
+   "group": {
+    "ru": "Уголок и ребро сверху",
+    "en": "Corner and edge on top"
+   },
+   "order": 8,
+   "tier": "main",
+   "chance": "4/150",
+   "alg": "U' R U' R' U R U R'",
+   "corner": {
+    "pos": [
+     1,
+     1,
+     1
+    ],
+    "whiteFaces": "R"
+   },
+   "edge": {
+    "pos": [
+     1,
+     1,
+     0
+    ],
+    "frontColorFaces": "U"
+   },
+   "blocks": [
+    "U'",
+    "R U' R'",
+    "U",
+    "R U R'"
+   ],
+   "moves": 8,
+   "setup": "R U' R' U' R U R' U",
+   "facelets": "UUFUUFBURDRRRRRURRRLFFFUFFBDDLDDDDDDFFULLLLLLUBLBBBBBB"
+  },
+  {
+   "id": "f2l-9",
+   "set": "F2L",
+   "number": 9,
+   "name": {
+    "ru": "F2L 9",
+    "en": "F2L 9"
+   },
+   "group": {
+    "ru": "Уголок и ребро сверху",
+    "en": "Corner and edge on top"
+   },
+   "order": 9,
+   "tier": "main",
+   "chance": "4/150",
+   "alg": "r U' r' U2 r U r'",
+   "corner": {
+    "pos": [
+     1,
+     1,
+     1
+    ],
+    "whiteFaces": "U"
+   },
+   "edge": {
+    "pos": [
+     0,
+     1,
+     -1
+    ],
+    "frontColorFaces": "B"
+   },
+   "blocks": [
+    "r U' r'",
+    "U2",
+    "r U r'"
+   ],
+   "moves": 7,
+   "setup": "r U' r' U2 r U r'",
+   "facelets": "URUUUFURDFUBURRFRRFURFFBFFRDDUDDDDDDBLLLLLLLLLFRBBBBBB"
+  },
+  {
+   "id": "f2l-10",
+   "set": "F2L",
+   "number": 10,
+   "name": {
+    "ru": "F2L 10",
+    "en": "F2L 10"
+   },
+   "group": {
+    "ru": "Уголок и ребро сверху",
+    "en": "Corner and edge on top"
+   },
+   "order": 10,
+   "tier": "main",
+   "chance": "4/150",
+   "alg": "U R U2 R' U R U' R'",
+   "corner": {
+    "pos": [
+     1,
+     1,
+     1
+    ],
+    "whiteFaces": "U"
+   },
+   "edge": {
+    "pos": [
+     0,
+     1,
+     -1
+    ],
+    "frontColorFaces": "U"
+   },
+   "blocks": [
+    "U",
+    "R U2 R'",
+    "U",
+    "R U' R'"
+   ],
+   "moves": 8,
+   "setup": "R U R' U' R U2 R' U'",
+   "facelets": "LFFUUUFUDFRULRRBRRUBRFFUFFUDDRDDDDDDBFRLLLLLLLRUBBBBBB"
+  },
+  {
+   "id": "f2l-11",
+   "set": "F2L",
+   "number": 11,
+   "name": {
+    "ru": "F2L 11",
+    "en": "F2L 11"
+   },
+   "group": {
+    "ru": "Уголок и ребро сверху",
+    "en": "Corner and edge on top"
+   },
+   "order": 11,
+   "tier": "main",
+   "chance": "4/150",
+   "alg": "U' R U R' U' R U2 R'",
+   "corner": {
+    "pos": [
+     1,
+     1,
+     1
+    ],
+    "whiteFaces": "F"
+   },
+   "edge": {
+    "pos": [
+     0,
+     1,
+     -1
+    ],
+    "frontColorFaces": "U"
+   },
+   "blocks": [
+    "U'",
+    "R U R'",
+    "U'",
+    "R U2 R'"
+   ],
+   "moves": 8,
+   "setup": "R U2 R' U R U' R' U",
+   "facelets": "FFRUUULUFRLBRRRLRRBFDFFUFFFDDUDDDDDDUBULLLLLLURRBBBBBB"
+  },
+  {
+   "id": "f2l-12",
+   "set": "F2L",
+   "number": 12,
+   "name": {
+    "ru": "F2L 12",
+    "en": "F2L 12"
+   },
+   "group": {
+    "ru": "Уголок и ребро сверху",
+    "en": "Corner and edge on top"
+   },
+   "order": 12,
+   "tier": "main",
+   "chance": "4/150",
+   "alg": "U R' F R F' U R U R'",
+   "corner": {
+    "pos": [
+     1,
+     1,
+     1
+    ],
+    "whiteFaces": "F"
+   },
+   "edge": {
+    "pos": [
+     0,
+     1,
+     1
+    ],
+    "frontColorFaces": "U"
+   },
+   "blocks": [
+    "U",
+    "R' F R F'",
+    "U",
+    "R U R'"
+   ],
+   "moves": 9,
+   "setup": "R U' R' U' F R' F' R U'",
+   "facelets": "RUUUULUFFRULURRURRBRDFFBFFBDDLDDDDDDFRRLLLLLLFFUBBBBBB"
+  },
+  {
+   "id": "f2l-13",
+   "set": "F2L",
+   "number": 13,
+   "name": {
+    "ru": "F2L 13",
+    "en": "F2L 13"
+   },
+   "group": {
+    "ru": "Уголок и ребро сверху",
+    "en": "Corner and edge on top"
+   },
+   "order": 13,
+   "tier": "main",
+   "chance": "4/150",
+   "alg": "U' R U2 R' U' R U2 R'",
+   "corner": {
+    "pos": [
+     1,
+     1,
+     1
+    ],
+    "whiteFaces": "F"
+   },
+   "edge": {
+    "pos": [
+     -1,
+     1,
+     0
+    ],
+    "frontColorFaces": "U"
+   },
+   "blocks": [
+    "U'",
+    "R U2 R'",
+    "U'",
+    "R U2 R'"
+   ],
+   "moves": 8,
+   "setup": "R U2 R' U R U2 R' U",
+   "facelets": "RUUFUULUFRRBBRRURRUFDFFUFFFDDRDDDDDDURFLLLLLLLLBBBBBBB"
+  },
+  {
+   "id": "f2l-14",
+   "set": "F2L",
+   "number": 14,
+   "name": {
+    "ru": "F2L 14",
+    "en": "F2L 14"
+   },
+   "group": {
+    "ru": "Уголок и ребро сверху",
+    "en": "Corner and edge on top"
+   },
+   "order": 14,
+   "tier": "main",
+   "chance": "4/150",
+   "alg": "R U' R' U2 F' U' F",
+   "corner": {
+    "pos": [
+     1,
+     1,
+     1
+    ],
+    "whiteFaces": "R"
+   },
+   "edge": {
+    "pos": [
+     1,
+     1,
+     0
+    ],
+    "frontColorFaces": "R"
+   },
+   "blocks": [
+    "R U' R'",
+    "U2",
+    "F' U' F"
+   ],
+   "moves": 7,
+   "setup": "F' U F U2 R U R'",
+   "facelets": "UUUUURRRRDFLFRRRRRUUFFFUFFUDDFDDDDDDLLBLLLLLLFBBBBBBBB"
+  },
+  {
+   "id": "f2l-15",
+   "set": "F2L",
+   "number": 15,
+   "name": {
+    "ru": "F2L 15",
+    "en": "F2L 15"
+   },
+   "group": {
+    "ru": "Уголок и ребро сверху",
+    "en": "Corner and edge on top"
+   },
+   "order": 15,
+   "tier": "main",
+   "chance": "4/150",
+   "alg": "U F R' F' R U R U R'",
+   "corner": {
+    "pos": [
+     1,
+     1,
+     1
+    ],
+    "whiteFaces": "U"
+   },
+   "edge": {
+    "pos": [
+     0,
+     1,
+     1
+    ],
+    "frontColorFaces": "U"
+   },
+   "blocks": [
+    "U",
+    "F R' F' R",
+    "U",
+    "R U R'"
+   ],
+   "moves": 9,
+   "setup": "R U' R' U' R' F R F' U'",
+   "facelets": "UBFUUFUFDFUULRRLRRBRRFFUFFUDDBDDDDDDRRRLLLLLLLUFBBBBBB"
+  },
+  {
+   "id": "f2l-16",
+   "set": "F2L",
+   "number": 16,
+   "name": {
+    "ru": "F2L 16",
+    "en": "F2L 16"
+   },
+   "group": {
+    "ru": "Уголок и ребро сверху",
+    "en": "Corner and edge on top"
+   },
+   "order": 16,
+   "tier": "main",
+   "chance": "4/150",
+   "alg": "U' R U' R' U F' U' F",
+   "corner": {
+    "pos": [
+     1,
+     1,
+     1
+    ],
+    "whiteFaces": "F"
+   },
+   "edge": {
+    "pos": [
+     0,
+     1,
+     -1
+    ],
+    "frontColorFaces": "B"
+   },
+   "blocks": [
+    "U'",
+    "R U' R'",
+    "U",
+    "F' U' F"
+   ],
+   "moves": 8,
+   "setup": "F' U F U' R U R' U",
+   "facelets": "RRRRUULUFRLUBRRURRBFDFFUFFLDDFDDDDDDUUULLLLLLFFBBBBBBB"
+  },
+  {
+   "id": "f2l-17",
+   "set": "F2L",
+   "number": 17,
+   "name": {
+    "ru": "F2L 17",
+    "en": "F2L 17"
+   },
+   "group": {
+    "ru": "Уголок и ребро сверху",
+    "en": "Corner and edge on top"
+   },
+   "order": 17,
+   "tier": "main",
+   "chance": "4/150",
+   "alg": "U F' U2 F U' R U R'",
+   "corner": {
+    "pos": [
+     1,
+     1,
+     1
+    ],
+    "whiteFaces": "R"
+   },
+   "edge": {
+    "pos": [
+     0,
+     1,
+     1
+    ],
+    "frontColorFaces": "U"
+   },
+   "blocks": [
+    "U",
+    "F' U2 F",
+    "U'",
+    "R U R'"
+   ],
+   "moves": 8,
+   "setup": "R U' R' U F' U2 F U'",
+   "facelets": "BURFUUFFRDRUURRURRLRFFFBFFBDDLDDDDDDRUULLLLLLFLUBBBBBB"
+  },
+  {
+   "id": "f2l-18",
+   "set": "F2L",
+   "number": 18,
+   "name": {
+    "ru": "F2L 18",
+    "en": "F2L 18"
+   },
+   "group": {
+    "ru": "Уголок и ребро сверху",
+    "en": "Corner and edge on top"
+   },
+   "order": 18,
+   "tier": "main",
+   "chance": "4/150",
+   "alg": "U' R U2 R' U F' U' F",
+   "corner": {
+    "pos": [
+     1,
+     1,
+     1
+    ],
+    "whiteFaces": "F"
+   },
+   "edge": {
+    "pos": [
+     1,
+     1,
+     0
+    ],
+    "frontColorFaces": "R"
+   },
+   "blocks": [
+    "U'",
+    "R U2 R'",
+    "U",
+    "F' U' F"
+   ],
+   "moves": 8,
+   "setup": "F' U F U' R U2 R' U",
+   "facelets": "LRRUURFUFRFBLRRLRRUFDFFUFFUDDBDDDDDDUBRLLLLLLUUFBBBBBB"
+  },
+  {
+   "id": "f2l-19",
+   "set": "F2L",
+   "number": 19,
+   "name": {
+    "ru": "F2L 19",
+    "en": "F2L 19"
+   },
+   "group": {
+    "ru": "Уголок и ребро сверху",
+    "en": "Corner and edge on top"
+   },
+   "order": 19,
+   "tier": "main",
+   "chance": "4/150",
+   "alg": "F' U2 F U F' U' F",
+   "corner": {
+    "pos": [
+     1,
+     1,
+     1
+    ],
+    "whiteFaces": "U"
+   },
+   "edge": {
+    "pos": [
+     0,
+     1,
+     1
+    ],
+    "frontColorFaces": "F"
+   },
+   "blocks": [
+    "F' U2 F",
+    "U",
+    "F' U' F"
+   ],
+   "moves": 7,
+   "setup": "F' U F U' F' U2 F",
+   "facelets": "UUFUUURRDFLUURRURRFFRFFBFFBDDLDDDDDDBFULLLLLLLRRBBBBBB"
+  },
+  {
+   "id": "f2l-20",
+   "set": "F2L",
+   "number": 20,
+   "name": {
+    "ru": "F2L 20",
+    "en": "F2L 20"
+   },
+   "group": {
+    "ru": "Уголок и ребро сверху",
+    "en": "Corner and edge on top"
+   },
+   "order": 20,
+   "tier": "main",
+   "chance": "4/150",
+   "alg": "U' F' U2 F F R' F' R",
+   "corner": {
+    "pos": [
+     1,
+     1,
+     1
+    ],
+    "whiteFaces": "U"
+   },
+   "edge": {
+    "pos": [
+     -1,
+     1,
+     0
+    ],
+    "frontColorFaces": "L"
+   },
+   "blocks": [
+    "U'",
+    "F' U2 F",
+    "F R' F' R"
+   ],
+   "moves": 8,
+   "setup": "R' F R F' F' U2 F U",
+   "facelets": "BFRRURUUDFUUURRURRFLRFFBFFBDDLDDDDDDRFLLLLLLLFUUBBBBBB"
+  },
+  {
+   "id": "f2l-21",
+   "set": "F2L",
+   "number": 21,
+   "name": {
+    "ru": "F2L 21",
+    "en": "F2L 21"
+   },
+   "group": {
+    "ru": "Уголок и ребро сверху",
+    "en": "Corner and edge on top"
+   },
+   "order": 21,
+   "tier": "main",
+   "chance": "4/150",
+   "alg": "U' R' F R F' U' F' U' F",
+   "corner": {
+    "pos": [
+     1,
+     1,
+     1
+    ],
+    "whiteFaces": "U"
+   },
+   "edge": {
+    "pos": [
+     1,
+     1,
+     0
+    ],
+    "frontColorFaces": "R"
+   },
+   "blocks": [
+    "U'",
+    "R' F R F'",
+    "U'",
+    "F' U' F"
+   ],
+   "moves": 9,
+   "setup": "F' U F U F R' F' R U",
+   "facelets": "UUULURRRDFFLURRURRUURFFBFFBDDLDDDDDDRUBLLLLLLFFFBBBBBB"
+  },
+  {
+   "id": "f2l-22",
+   "set": "F2L",
+   "number": 22,
+   "name": {
+    "ru": "F2L 22",
+    "en": "F2L 22"
+   },
+   "group": {
+    "ru": "Уголок и ребро сверху",
+    "en": "Corner and edge on top"
+   },
+   "order": 22,
+   "tier": "main",
+   "chance": "4/150",
+   "alg": "U F' U F U' F' U' F",
+   "corner": {
+    "pos": [
+     1,
+     1,
+     1
+    ],
+    "whiteFaces": "F"
+   },
+   "edge": {
+    "pos": [
+     0,
+     1,
+     1
+    ],
+    "frontColorFaces": "F"
+   },
+   "blocks": [
+    "U",
+    "F' U F",
+    "U'",
+    "F' U' F"
+   ],
+   "moves": 8,
+   "setup": "F' U F U F' U' F U'",
+   "facelets": "UULUUURRFRBFURRLRRFFDFFFFFUDDBDDDDDDBLULLLLLLURRBBBBBB"
+  },
+  {
+   "id": "f2l-23",
+   "set": "F2L",
+   "number": 23,
+   "name": {
+    "ru": "F2L 23",
+    "en": "F2L 23"
+   },
+   "group": {
+    "ru": "Уголок и ребро сверху",
+    "en": "Corner and edge on top"
+   },
+   "order": 23,
+   "tier": "main",
+   "chance": "4/150",
+   "alg": "U F' U' F U' F R' F' R",
+   "corner": {
+    "pos": [
+     1,
+     1,
+     1
+    ],
+    "whiteFaces": "R"
+   },
+   "edge": {
+    "pos": [
+     -1,
+     1,
+     0
+    ],
+    "frontColorFaces": "L"
+   },
+   "blocks": [
+    "U",
+    "F' U' F",
+    "U'",
+    "F R' F' R"
+   ],
+   "moves": 9,
+   "setup": "R' F R F' U F' U F U'",
+   "facelets": "BUURUFLRRDUFURRURRUUFFFBFFBDDLDDDDDDRFFLLLLLLRLUBBBBBB"
+  },
+  {
+   "id": "f2l-24",
+   "set": "F2L",
+   "number": 24,
+   "name": {
+    "ru": "F2L 24",
+    "en": "F2L 24"
+   },
+   "group": {
+    "ru": "Уголок и ребро сверху",
+    "en": "Corner and edge on top"
+   },
+   "order": 24,
+   "tier": "main",
+   "chance": "4/150",
+   "alg": "U F' U2 F U' F R' F' R",
+   "corner": {
+    "pos": [
+     1,
+     1,
+     1
+    ],
+    "whiteFaces": "R"
+   },
+   "edge": {
+    "pos": [
+     0,
+     1,
+     -1
+    ],
+    "frontColorFaces": "B"
+   },
+   "blocks": [
+    "U",
+    "F' U2 F",
+    "U'",
+    "F R' F' R"
+   ],
+   "moves": 9,
+   "setup": "R' F R F' U F' U2 F U'",
+   "facelets": "LRBRUFRURDULURRBRRFBFFFLFFUDDRDDDDDDUUULLLLLLUFFBBBBBB"
+  },
+  {
+   "id": "f2l-25",
+   "set": "F2L",
+   "number": 25,
+   "name": {
+    "ru": "F2L 25",
+    "en": "F2L 25"
+   },
+   "group": {
+    "ru": "Уголок в слоте, ребро сверху",
+    "en": "Corner in slot, edge on top"
+   },
+   "order": 25,
+   "tier": "main",
+   "chance": "4/150",
+   "alg": "R U R' U' R U R'",
+   "corner": {
+    "pos": [
+     1,
+     -1,
+     1
+    ],
+    "whiteFaces": "R"
+   },
+   "edge": {
+    "pos": [
+     1,
+     1,
+     0
+    ],
+    "frontColorFaces": "U"
+   },
+   "blocks": [
+    "R U R'",
+    "U'",
+    "R U R'"
+   ],
+   "moves": 7,
+   "setup": "R U' R' U R U' R'",
+   "facelets": "RUFUUFUUFLRRRRRDRRLLUFFUFFRDDFDDDDDDUBBLLLLLLUFBBBBBBB"
+  },
+  {
+   "id": "f2l-26",
+   "set": "F2L",
+   "number": 26,
+   "name": {
+    "ru": "F2L 26",
+    "en": "F2L 26"
+   },
+   "group": {
+    "ru": "Уголок в слоте, ребро сверху",
+    "en": "Corner in slot, edge on top"
+   },
+   "order": 26,
+   "tier": "main",
+   "chance": "4/150",
+   "alg": "R U' R' U R U' R'",
+   "corner": {
+    "pos": [
+     1,
+     -1,
+     1
+    ],
+    "whiteFaces": "F"
+   },
+   "edge": {
+    "pos": [
+     1,
+     1,
+     0
+    ],
+    "frontColorFaces": "U"
+   },
+   "blocks": [
+    "R U' R'",
+    "U",
+    "R U' R'"
+   ],
+   "moves": 7,
+   "setup": "R U R' U' R U R'",
+   "facelets": "UULUUFFUBRRURRRFRRUBUFFUFFDDDRDDDDDDFFRLLLLLLBLLBBBBBB"
+  },
+  {
+   "id": "f2l-27",
+   "set": "F2L",
+   "number": 27,
+   "name": {
+    "ru": "F2L 27",
+    "en": "F2L 27"
+   },
+   "group": {
+    "ru": "Уголок в слоте, ребро сверху",
+    "en": "Corner in slot, edge on top"
+   },
+   "order": 27,
+   "tier": "main",
+   "chance": "4/150",
+   "alg": "R' F R F' U R U' R'",
+   "corner": {
+    "pos": [
+     1,
+     -1,
+     1
+    ],
+    "whiteFaces": "F"
+   },
+   "edge": {
+    "pos": [
+     0,
+     1,
+     1
+    ],
+    "frontColorFaces": "F"
+   },
+   "blocks": [
+    "R' F R F'",
+    "U",
+    "R U' R'"
+   ],
+   "moves": 8,
+   "setup": "R U R' U' F R' F' R",
+   "facelets": "UULUUUURFUBFURRFRRLFRFFFFFDDDRDDDDDDBLBLLLLLLURRBBBBBB"
+  },
+  {
+   "id": "f2l-28",
+   "set": "F2L",
+   "number": 28,
+   "name": {
+    "ru": "F2L 28",
+    "en": "F2L 28"
+   },
+   "group": {
+    "ru": "Уголок в слоте, ребро сверху",
+    "en": "Corner in slot, edge on top"
+   },
+   "order": 28,
+   "tier": "main",
+   "chance": "4/150",
+   "alg": "U' R' F R F' R U R'",
+   "corner": {
+    "pos": [
+     1,
+     -1,
+     1
+    ],
+    "whiteFaces": "D"
+   },
+   "edge": {
+    "pos": [
+     1,
+     1,
+     0
+    ],
+    "frontColorFaces": "U"
+   },
+   "blocks": [
+    "U'",
+    "R' F R F'",
+    "R U R'"
+   ],
+   "moves": 8,
+   "setup": "R U' R' F R' F' R U",
+   "facelets": "RUFRUFUUBURRURRRRRFFLFFLFFFDDDDDDDDDUULLLLLLLUBBBBBBBB"
+  },
+  {
+   "id": "f2l-29",
+   "set": "F2L",
+   "number": 29,
+   "name": {
+    "ru": "F2L 29",
+    "en": "F2L 29"
+   },
+   "group": {
+    "ru": "Уголок в слоте, ребро сверху",
+    "en": "Corner in slot, edge on top"
+   },
+   "order": 29,
+   "tier": "main",
+   "chance": "4/150",
+   "alg": "R U R' U' F R' F' R",
+   "corner": {
+    "pos": [
+     1,
+     -1,
+     1
+    ],
+    "whiteFaces": "R"
+   },
+   "edge": {
+    "pos": [
+     0,
+     1,
+     1
+    ],
+    "frontColorFaces": "F"
+   },
+   "blocks": [
+    "R U R'",
+    "U'",
+    "F R' F' R"
+   ],
+   "moves": 8,
+   "setup": "R' F R F' U R U' R'",
+   "facelets": "UUUUUUBRRFBBURRDRRRFUFFFFFRDDFDDDDDDFLULLLLLLLRLBBBBBB"
+  },
+  {
+   "id": "f2l-30",
+   "set": "F2L",
+   "number": 30,
+   "name": {
+    "ru": "F2L 30",
+    "en": "F2L 30"
+   },
+   "group": {
+    "ru": "Уголок в слоте, ребро сверху",
+    "en": "Corner in slot, edge on top"
+   },
+   "order": 30,
+   "tier": "main",
+   "chance": "4/150",
+   "alg": "U R U' R' F R' F' R",
+   "corner": {
+    "pos": [
+     1,
+     -1,
+     1
+    ],
+    "whiteFaces": "D"
+   },
+   "edge": {
+    "pos": [
+     0,
+     1,
+     1
+    ],
+    "frontColorFaces": "F"
+   },
+   "blocks": [
+    "U",
+    "R U' R'",
+    "F R' F' R"
+   ],
+   "moves": 8,
+   "setup": "R' F R F' R U R' U'",
+   "facelets": "FFLUUUBRURRUBRRRRRRFFFFUFFFDDDDDDDDDLLULLLLLLBUUBBBBBB"
+  },
+  {
+   "id": "f2l-31",
+   "set": "F2L",
+   "number": 31,
+   "name": {
+    "ru": "F2L 31",
+    "en": "F2L 31"
+   },
+   "group": {
+    "ru": "Ребро в слоте, уголок сверху",
+    "en": "Edge in slot, corner on top"
+   },
+   "order": 31,
+   "tier": "main",
+   "chance": "4/150",
+   "alg": "F' U F R U2 R'",
+   "corner": {
+    "pos": [
+     1,
+     1,
+     1
+    ],
+    "whiteFaces": "U"
+   },
+   "edge": {
+    "pos": [
+     1,
+     0,
+     1
+    ],
+    "frontColorFaces": "R"
+   },
+   "blocks": [
+    "F' U F",
+    "R U2 R'"
+   ],
+   "moves": 6,
+   "setup": "R U2 R' F' U' F",
+   "facelets": "UULUULFUDFUUFRRLRRUBRFFRFFFDDUDDDDDDBFRLLLLLLBRRBBBBBB"
+  },
+  {
+   "id": "f2l-32",
+   "set": "F2L",
+   "number": 32,
+   "name": {
+    "ru": "F2L 32",
+    "en": "F2L 32"
+   },
+   "group": {
+    "ru": "Ребро в слоте, уголок сверху",
+    "en": "Edge in slot, corner on top"
+   },
+   "order": 32,
+   "tier": "main",
+   "chance": "4/150",
+   "alg": "U' R U' R' U' R U2 R'",
+   "corner": {
+    "pos": [
+     1,
+     1,
+     1
+    ],
+    "whiteFaces": "F"
+   },
+   "edge": {
+    "pos": [
+     1,
+     0,
+     1
+    ],
+    "frontColorFaces": "F"
+   },
+   "blocks": [
+    "U'",
+    "R U' R'",
+    "U'",
+    "R U2 R'"
+   ],
+   "moves": 8,
+   "setup": "R U2 R' U R U R' U",
+   "facelets": "UUFUUUUUFRBURRRURRRFDFFFFFRDDBDDDDDDLLFLLLLLLLRBBBBBBB"
+  },
+  {
+   "id": "f2l-33",
+   "set": "F2L",
+   "number": 33,
+   "name": {
+    "ru": "F2L 33",
+    "en": "F2L 33"
+   },
+   "group": {
+    "ru": "Ребро в слоте, уголок сверху",
+    "en": "Edge in slot, corner on top"
+   },
+   "order": 33,
+   "tier": "main",
+   "chance": "4/150",
+   "alg": "U' R U2 R' U R U R'",
+   "corner": {
+    "pos": [
+     1,
+     1,
+     1
+    ],
+    "whiteFaces": "R"
+   },
+   "edge": {
+    "pos": [
+     1,
+     0,
+     1
+    ],
+    "frontColorFaces": "F"
+   },
+   "blocks": [
+    "U'",
+    "R U2 R'",
+    "U",
+    "R U R'"
+   ],
+   "moves": 8,
+   "setup": "R U' R' U' R U2 R' U",
+   "facelets": "BUUUUUUURDBLRRRBRRRLFFFFFFUDDRDDDDDDURFLLLLLLFFLBBBBBB"
+  },
+  {
+   "id": "f2l-34",
+   "set": "F2L",
+   "number": 34,
+   "name": {
+    "ru": "F2L 34",
+    "en": "F2L 34"
+   },
+   "group": {
+    "ru": "Ребро в слоте, уголок сверху",
+    "en": "Edge in slot, corner on top"
+   },
+   "order": 34,
+   "tier": "main",
+   "chance": "4/150",
+   "alg": "U F' U' F U' R U R'",
+   "corner": {
+    "pos": [
+     1,
+     1,
+     1
+    ],
+    "whiteFaces": "R"
+   },
+   "edge": {
+    "pos": [
+     1,
+     0,
+     1
+    ],
+    "frontColorFaces": "R"
+   },
+   "blocks": [
+    "U",
+    "F' U' F",
+    "U'",
+    "R U R'"
+   ],
+   "moves": 8,
+   "setup": "R U' R' U F' U F U'",
+   "facelets": "UUUUUUBFRDRLFRRFRRRUFFFRFFRDDUDDDDDDLLULLLLLLFBBBBBBBB"
+  },
+  {
+   "id": "f2l-35",
+   "set": "F2L",
+   "number": 35,
+   "name": {
+    "ru": "F2L 35",
+    "en": "F2L 35"
+   },
+   "group": {
+    "ru": "Ребро в слоте, уголок сверху",
+    "en": "Edge in slot, corner on top"
+   },
+   "order": 35,
+   "tier": "main",
+   "chance": "4/150",
+   "alg": "U' F R' F' R U' R U R'",
+   "corner": {
+    "pos": [
+     1,
+     1,
+     1
+    ],
+    "whiteFaces": "U"
+   },
+   "edge": {
+    "pos": [
+     1,
+     0,
+     1
+    ],
+    "frontColorFaces": "F"
+   },
+   "blocks": [
+    "U'",
+    "F R' F' R",
+    "U'",
+    "R U R'"
+   ],
+   "moves": 9,
+   "setup": "R U' R' U R' F R F' U",
+   "facelets": "UUUFUUFRDFBBRRRBRRLURFFFFFUDDRDDDDDDRUULLLLLLLLFBBBBBB"
+  },
+  {
+   "id": "f2l-36",
+   "set": "F2L",
+   "number": 36,
+   "name": {
+    "ru": "F2L 36",
+    "en": "F2L 36"
+   },
+   "group": {
+    "ru": "Ребро в слоте, уголок сверху",
+    "en": "Edge in slot, corner on top"
+   },
+   "order": 36,
+   "tier": "main",
+   "chance": "4/150",
+   "alg": "U2 R U R' F R' F' R",
+   "corner": {
+    "pos": [
+     1,
+     1,
+     1
+    ],
+    "whiteFaces": "F"
+   },
+   "edge": {
+    "pos": [
+     1,
+     0,
+     1
+    ],
+    "frontColorFaces": "R"
+   },
+   "blocks": [
+    "U2",
+    "R U R'",
+    "F R' F' R"
+   ],
+   "moves": 8,
+   "setup": "R' F R F' R U' R' U2",
+   "facelets": "RUUFUUFUFRBBFRRRRRLRDFFRFFBDDUDDDDDDFUULLLLLLLLUBBBBBB"
+  },
+  {
+   "id": "f2l-37",
+   "set": "F2L",
+   "number": 37,
+   "name": {
+    "ru": "F2L 37",
+    "en": "F2L 37"
+   },
+   "group": {
+    "ru": "Оба в слоте, но неверно",
+    "en": "Both in slot, incorrect"
+   },
+   "order": 37,
+   "tier": "rare",
+   "chance": "1/150",
+   "alg": "R U R' U' R U2 R' U' R U R'",
+   "corner": {
+    "pos": [
+     1,
+     -1,
+     1
+    ],
+    "whiteFaces": "F"
+   },
+   "edge": {
+    "pos": [
+     1,
+     0,
+     1
+    ],
+    "frontColorFaces": "F"
+   },
+   "blocks": [
+    "R U R'",
+    "U'",
+    "R U2 R'",
+    "U'",
+    "R U R'"
+   ],
+   "moves": 11,
+   "setup": "R U' R' U R U2 R' U R U' R'",
+   "facelets": "RUUUUURULBRLRRRFRRUBUFFFFFDDDRDDDDDDFFBLLLLLLFLUBBBBBB"
+  },
+  {
+   "id": "f2l-38",
+   "set": "F2L",
+   "number": 38,
+   "name": {
+    "ru": "F2L 38",
+    "en": "F2L 38"
+   },
+   "group": {
+    "ru": "Оба в слоте, но неверно",
+    "en": "Both in slot, incorrect"
+   },
+   "order": 38,
+   "tier": "rare",
+   "chance": "1/150",
+   "alg": "R U' R' r U' r' U2 r U r'",
+   "corner": {
+    "pos": [
+     1,
+     -1,
+     1
+    ],
+    "whiteFaces": "R"
+   },
+   "edge": {
+    "pos": [
+     1,
+     0,
+     1
+    ],
+    "frontColorFaces": "R"
+   },
+   "blocks": [
+    "R U' R'",
+    "r U' r'",
+    "U2",
+    "r U r'"
+   ],
+   "moves": 10,
+   "setup": "r U' r' U2 r U r' R U R'",
+   "facelets": "UUURUFRBBRUBFRRDRRFUUFFRFFRDDFDDDDDDFUULLLLLLLLLBBBBBB"
+  },
+  {
+   "id": "f2l-39",
+   "set": "F2L",
+   "number": 39,
+   "name": {
+    "ru": "F2L 39",
+    "en": "F2L 39"
+   },
+   "group": {
+    "ru": "Оба в слоте, но неверно",
+    "en": "Both in slot, incorrect"
+   },
+   "order": 39,
+   "tier": "rare",
+   "chance": "1/150",
+   "alg": "R U2 R' U R U' R' U R U R'",
+   "corner": {
+    "pos": [
+     1,
+     -1,
+     1
+    ],
+    "whiteFaces": "R"
+   },
+   "edge": {
+    "pos": [
+     1,
+     0,
+     1
+    ],
+    "frontColorFaces": "F"
+   },
+   "blocks": [
+    "R U2 R'",
+    "U",
+    "R U' R'",
+    "U",
+    "R U R'"
+   ],
+   "moves": 11,
+   "setup": "R U' R' U' R U R' U' R U2 R'",
+   "facelets": "BUBUUULUURFURRRDRRULFFFFFFRDDFDDDDDDURFLLLLLLRBLBBBBBB"
+  },
+  {
+   "id": "f2l-40",
+   "set": "F2L",
+   "number": 40,
+   "name": {
+    "ru": "F2L 40",
+    "en": "F2L 40"
+   },
+   "group": {
+    "ru": "Оба в слоте, но неверно",
+    "en": "Both in slot, incorrect"
+   },
+   "order": 40,
+   "tier": "rare",
+   "chance": "1/150",
+   "alg": "r U' r' U2 r U r' R U R'",
+   "corner": {
+    "pos": [
+     1,
+     -1,
+     1
+    ],
+    "whiteFaces": "F"
+   },
+   "edge": {
+    "pos": [
+     1,
+     0,
+     1
+    ],
+    "frontColorFaces": "R"
+   },
+   "blocks": [
+    "r U' r'",
+    "U2",
+    "r U r'",
+    "R U R'"
+   ],
+   "moves": 10,
+   "setup": "R U' R' r U' r' U2 r U r'",
+   "facelets": "UFFUULURLUURFRRFRRLUFFFRFFDDDRDDDDDDBBBLLLLLLUURBBBBBB"
+  },
+  {
+   "id": "f2l-41",
+   "set": "F2L",
+   "number": 41,
+   "name": {
+    "ru": "F2L 41",
+    "en": "F2L 41"
+   },
+   "group": {
+    "ru": "Оба в слоте, но неверно",
+    "en": "Both in slot, incorrect"
+   },
+   "order": 41,
+   "tier": "rare",
+   "chance": "1/150",
+   "alg": "F' U F U' R U2 R' U' R U2 R'",
+   "corner": {
+    "pos": [
+     1,
+     -1,
+     1
+    ],
+    "whiteFaces": "D"
+   },
+   "edge": {
+    "pos": [
+     1,
+     0,
+     1
+    ],
+    "frontColorFaces": "R"
+   },
+   "blocks": [
+    "F' U F",
+    "U'",
+    "R U2 R'",
+    "U'",
+    "R U2 R'"
+   ],
+   "moves": 11,
+   "setup": "R U2 R' U R U2 R' U F' U' F",
+   "facelets": "UUUUUBLUBRUFFRRRRRUFUFFRFFFDDDDDDDDDLLFLLLLLLRRBBBBBBB"
+  }
+ ],
+ "extra": [
+  {
+   "id": "222-sune",
+   "puzzle": "2x2",
+   "name": {
+    "ru": "Суна",
+    "en": "Sune"
+   },
+   "alg": "R U R' U R U2 R'",
+   "blocks": [
+    "R U R' U",
+    "R U2 R'"
+   ],
+   "when": {
+    "ru": "Повернуть жёлтые наклейки вверх. Повторять до 3 раз.",
+    "en": "Turn yellow stickers up. Repeat up to 3 times."
+   }
+  },
+  {
+   "id": "222-t",
+   "puzzle": "2x2",
+   "name": {
+    "ru": "T-перестановка",
+    "en": "T perm"
+   },
+   "alg": "R U R' U' R' F R2 U' R' U' R U R' F'",
+   "blocks": [
+    "R U R' U'",
+    "R' F R2",
+    "U' R' U' R",
+    "U R' F'"
+   ],
+   "when": {
+    "ru": "Поменять два соседних уголка. Готовую пару держать слева.",
+    "en": "Swap two adjacent corners. Keep the solved pair on the left."
+   }
+  },
+  {
+   "id": "222-y",
+   "puzzle": "2x2",
+   "name": {
+    "ru": "Y-перестановка",
+    "en": "Y perm"
+   },
+   "alg": "F R U' R' U' R U R' F' R U R' U' R' F R F'",
+   "blocks": [
+    "F",
+    "R U' R' U'",
+    "R U R' F'",
+    "R U R' U'",
+    "R' F R F'"
+   ],
+   "when": {
+    "ru": "Поменять два уголка по диагонали, если готовой пары нет.",
+    "en": "Swap two diagonal corners when there is no solved pair."
+   }
+  },
+  {
+   "id": "444-pair",
+   "puzzle": "4x4",
+   "name": {
+    "ru": "Спаривание рёбер",
+    "en": "Edge pairing"
+   },
+   "alg": "Uw' R U R' F R' F' R Uw",
+   "blocks": [
+    "Uw'",
+    "R U R' F R' F' R",
+    "Uw"
+   ],
+   "when": {
+    "ru": "Две одинаковые половинки ребра стоят спереди, слева и справа, на одной высоте. Если высота разная, сначала сделать «Переворот ребра».",
+    "en": "Two matching edge halves are in front, left and right, at the same height. If the heights differ, do \"Edge flip\" first."
+   }
+  },
+  {
+   "id": "444-flip",
+   "puzzle": "4x4",
+   "name": {
+    "ru": "Переворот ребра",
+    "en": "Edge flip"
+   },
+   "alg": "R U R' F R' F' R",
+   "blocks": [
+    "R U R' F R' F' R"
+   ],
+   "when": {
+    "ru": "Половинки слева и справа стоят на разной высоте. После этого сделать «Спаривание рёбер».",
+    "en": "The halves on the left and right are at different heights. Then do \"Edge pairing\"."
+   }
+  },
+  {
+   "id": "444-oll-parity",
+   "puzzle": "4x4",
+   "name": {
+    "ru": "OLL-паритет",
+    "en": "OLL parity"
+   },
+   "alg": "Rw U2 x Rw U2 Rw U2 Rw' U2 Lw U2 Rw' U2 Rw U2 Rw' U2 Rw'",
+   "blocks": [
+    "Rw U2 x Rw U2 Rw U2 Rw' U2 Lw U2 Rw' U2 Rw U2 Rw' U2 Rw'"
+   ],
+   "when": {
+    "ru": "Перед OLL перевёрнуто нечётное число рёбер (1 или 3).",
+    "en": "Before OLL an odd number of edges is flipped (1 or 3)."
+   }
+  },
+  {
+   "id": "444-pll-parity",
+   "puzzle": "4x4",
+   "name": {
+    "ru": "PLL-паритет",
+    "en": "PLL parity"
+   },
+   "alg": "2R2 U2 2R2 Uw2 2R2 Uw2",
+   "blocks": [
+    "2R2 U2 2R2 Uw2 2R2 Uw2"
+   ],
+   "when": {
+    "ru": "На этапе PLL получился случай, которого нет на 3×3.",
+    "en": "At PLL you get a case that does not exist on 3×3."
+   }
+  }
+ ]
+}
