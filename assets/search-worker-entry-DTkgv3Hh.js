@@ -1,0 +1,1 @@
+import{s as e}from"./cubing-DDKP7XVr.js";import{t}from"./loader-DtuOChp_.js";e.expose&&t(()=>import(`./inside-UWSZBO4Y-B0sqImAy.js`).then(()=>{globalThis.postMessage?globalThis.postMessage(`comlink-exposed`):globalThis.process.getBuiltinModule(`node:worker_threads`).parentPort?.postMessage(`comlink-exposed`)}),[]);var n=import.meta.url;export{n as WORKER_ENTRY_FILE_URL};
