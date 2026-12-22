@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { MemoryBackend } from '../src/store/backend'
 import { Store } from '../src/store/store'
 import type { Solve } from '../src/store/types'
-import { SyncEngine } from '../src/sync/engine'
+import { SyncEngine, needsUser } from '../src/sync/engine'
 
 const KEY = 'test-key-0000000000000000'
 const solve = (at: number, ms = 20000): Solve => ({ at, ms, penalty: 0, scramble: "R U R'" })
@@ -106,6 +106,30 @@ describe('sync', () => {
     await c.sync.connect(KEY); await c.sync.sync()
     expect(c.store.get<'solve'>(r.id)!.payload.penalty).toBe('DNF')
     expect(ids(c.store)).toEqual([r.id])
+  })
+  it('the system did not hand over the saved key: said as it is, and the next attempt works', async () => {
+    const hub = new FakeHub()
+    const a = await device(hub)
+    await a.sync.connect(KEY)
+    a.store.put('solve', solve(1))
+    await a.store.flush()
+    const real = a.back.getToken.bind(a.back)
+    a.back.getToken = async () => { throw new Error('keychain') }
+    const again = new SyncEngine(a.store, hub.fetch, now, async () => {})
+    await again.init()
+    expect(again.status).toMatchObject({ state: 'error', error: 'keychain' })
+    expect(needsUser(again.status.error)).toBe(true)
+    expect(await again.sync({ force: true })).toBe(false)
+    expect(ids(a.store).length).toBe(1)
+    a.back.getToken = real
+    await again.readKey()
+    expect(again.status).toMatchObject({ state: 'idle', error: null })
+    expect(await again.sync()).toBe(true)
+    expect(hub.files.size).toBe(1)
+    // Without any key it is another trouble.
+    a.back.getToken = async () => null
+    await again.readKey()
+    expect(again.status.error).toBe('token')
   })
   it('nothing new: one conditional request and no writes', async () => {
     const hub = new FakeHub()

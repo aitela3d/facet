@@ -22,4 +22,5 @@ ditto build/Facet.app "$NEW"
 rm -rf /Applications/Facet.app
 mv "$NEW" /Applications/Facet.app
 codesign --verify --strict /Applications/Facet.app
+rm -rf build/Facet.app # one copy on the Mac is enough
 echo "Installed: /Applications/Facet.app"

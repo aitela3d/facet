@@ -3,9 +3,10 @@ import { version } from '../../package.json'
 import { exportCsv, exportJson, parseImport, saveFile } from '../data/transfer'
 import { useI18n } from '../i18n'
 import { ACCENTS, HOLDS, SOUND_SETS, getPrefs, setPrefs, usePrefs } from '../prefs'
+import { useUpdate } from '../pwa'
 import { hush, play, unlock } from '../sound'
 import { setShared, shared, solves, store, useStore } from '../store'
-import { sync, syncNow, useSync } from '../sync'
+import { retryKey, sync, syncNow, useSync } from '../sync'
 import { Btn, Dialog, Page, Seg, Switch, toast } from '../ui/kit'
 import { Gem, Icon } from '../ui/icons'
 import { GoalField } from './Stats'
@@ -58,8 +59,19 @@ export function SettingsScreen() {
       <Group title={t('set.training')}><Row label={t('set.srs')} note={t('set.srsNote')}><Switch label={t('set.srs')} value={s.srs} onChange={(v) => setShared('srs', v)} /></Row></Group>
       <SyncGroup />
       <DataGroup />
-      <p className="muted small center">Facet {version}</p>
+      <Version />
     </Page>
+  )
+}
+
+function Version() {
+  const { t } = useI18n()
+  const install = useUpdate()
+  return (
+    <div className="stack sm center">
+      {install && <div><Btn kind="primary" onClick={install}>{t('app.updateGo')}</Btn></div>}
+      <p className="muted small">Facet {version}{install && ` · ${t('app.update').toLowerCase()}`}</p>
+    </div>
   )
 }
 
@@ -84,12 +96,13 @@ function SyncGroup() {
   const [, tick] = useState(0)
   useEffect(() => { const i = setInterval(() => tick((n) => n + 1), 30_000); return () => clearInterval(i) }, [])
   const on = st.state !== 'off'
-  const dead = st.error === 'token'
+  const locked = st.error === 'keychain'
+  const dead = st.error === 'token' || locked
   const connect = async () => {
     setBusy(true)
     setError(null)
     const code = await sync.connect(key)
-    if (code) setError(t(code === 'offline' || code === 'limit' || code === 'server' ? `keyErr.${code}` : `syncErr.${code}`))
+    if (code) setError(t(code === 'offline' || code === 'limit' || code === 'server' || code === 'keychain' ? `keyErr.${code}` : `syncErr.${code}`))
     else { setKey(''); toast(t('sync.connected')); void syncNow() }
     setBusy(false)
   }
@@ -99,12 +112,13 @@ function SyncGroup() {
         <div className="li set-row">
           <div className="grow"><div>{st.state === 'busy' ? t('sync.busy') : st.lastSync ? t('sync.last', { when: ago(Date.now() - st.lastSync, t) }) : t('sync.never')}</div>
             {st.error && <div className="small" role="alert" style={{ color: 'var(--bad)' }}>{t(`syncErr.${st.error}`)}</div>}</div>
+          {locked && <Btn icon="sync" onClick={() => void retryKey()}>{t('sync.retry')}</Btn>}
           {!dead && <Btn icon="sync" disabled={st.state === 'busy'} onClick={() => void syncNow()}>{t('sync.go')}</Btn>}
         </div>
       )}
       {(!on || dead) && (
         <div className="li stack sync-form">
-          <p>{t(dead ? 'sync.newKey' : 'sync.about')}</p>
+          <p>{t(locked ? 'sync.sameKey' : dead ? 'sync.newKey' : 'sync.about')}</p>
           <form className="row" onSubmit={(e) => { e.preventDefault(); if (key.trim() && !busy) void connect() }}>
             <input className="field" type="password" autoComplete="off" autoCapitalize="off" autoCorrect="off" spellCheck={false} value={key} onChange={(e) => { setKey(e.target.value); setError(null) }} placeholder={t('sync.key')} aria-label={t('sync.key')} />
             <button className="btn primary" type="submit" disabled={!key.trim() || busy}>{t(busy ? 'sync.checking' : 'sync.connect')}</button>

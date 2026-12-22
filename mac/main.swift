@@ -12,6 +12,31 @@ final class QuietWindow: NSWindow {
   #endif
 }
 
+/// The page fills the whole window, so without this strip there would be nothing to hold the window by.
+final class DragStrip: NSView {
+  static let height: CGFloat = 24  // any higher and it would cover the switches of the timer
+  weak var web: WKWebView?
+  override var mouseDownCanMoveWindow: Bool { false }  // moved by hand below, so that a double click is seen too
+  override func acceptsFirstMouse(for event: NSEvent?) -> Bool { true }
+  override func scrollWheel(with event: NSEvent) { web?.scrollWheel(with: event) }
+  override func mouseDown(with event: NSEvent) {
+    guard let window else { return }
+    if event.clickCount == 2 { window.titleDoubleClicked() } else { window.performDrag(with: event) }
+  }
+}
+
+extension NSWindow {
+  /// What a double click on a title does is chosen in the system settings.
+  func titleDoubleClicked() {
+    if styleMask.contains(.fullScreen) { return }
+    switch UserDefaults.standard.string(forKey: "AppleActionOnDoubleClick") {
+    case "None": break
+    case "Minimize": performMiniaturize(nil)
+    default: performZoom(nil)
+    }
+  }
+}
+
 @MainActor
 final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, WKNavigationDelegate, WKUIDelegate,
   WKScriptMessageHandlerWithReply
@@ -67,7 +92,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, WKNa
     window.titlebarAppearsTransparent = true
     window.contentMinSize = NSSize(width: 960, height: 640)
     window.isReleasedWhenClosed = false
-    window.contentView = web
+    let content = NSView(frame: first)
+    let strip = DragStrip(frame: NSRect(x: 0, y: first.height - DragStrip.height, width: first.width, height: DragStrip.height))
+    strip.web = web
+    web.autoresizingMask = [.width, .height]
+    strip.autoresizingMask = [.width, .minYMargin]
+    content.addSubview(web)
+    content.addSubview(strip)
+    window.contentView = content
     window.delegate = self
     window.tabbingMode = .disallowed
     window.center()
@@ -170,13 +202,25 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, WKNa
       case "backup":
         try storage.labelledBackup(body["label"] as? String ?? "copy")
         return (true, nil)
-      case "keyGet": return (Keychain.get() ?? NSNull(), nil)
+      case "keyGet":
+        // macOS may ask the user first; the window must stay alive meanwhile.
+        let key = try await Task.detached { try Keychain.get() }.value
+        return (key ?? NSNull(), nil)
       case "keySet": return (Keychain.set(body["value"] as? String ?? ""), nil)
       case "keyDelete":
         Keychain.delete()
         return (true, nil)
       case "theme":
         applyTheme(body["theme"] as? String ?? "system")
+        return (true, nil)
+      case "drag":
+        // Empty places at the top of the page and in the side bar hold the window too.
+        if let e = NSApp.currentEvent, e.type == .leftMouseDown || e.type == .leftMouseDragged, NSEvent.pressedMouseButtons & 1 == 1 {
+          window.performDrag(with: e)
+        }
+        return (true, nil)
+      case "zoom":
+        window.titleDoubleClicked()
         return (true, nil)
       case "menu":
         if let labels = body["labels"] as? [String: String] {
@@ -187,6 +231,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, WKNa
       case "save": return (try await save(name: body["name"] as? String ?? "facet", content: body["content"] as? String ?? ""), nil)
       default: return (nil, "unknown op")
       }
+    } catch is Keychain.Denied { return (nil, "keychain")
     } catch { return (nil, error.localizedDescription) }
   }
 

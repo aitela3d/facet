@@ -201,3 +201,33 @@ test('sync trouble: the next attempt comes by itself', async ({ page, errors }) 
   await expect(page.getByText('Попробую позже')).toHaveCount(0)
   errors.length = 0 // the browser itself reports the imitated 500
 })
+
+test('a stopped sync is visible from every page; an open app looks for news by itself', async ({ page, errors }) => {
+  let status = 200
+  let trees = 0
+  await page.route('https://api.github.com/**', async (r) => {
+    const cors = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*', 'access-control-allow-methods': '*' }
+    const url = r.request().url()
+    if (r.request().method() === 'OPTIONS') return r.fulfill({ status: 204, headers: cors })
+    if (url.endsWith('/user')) return r.fulfill({ json: { login: 'me' }, headers: cors })
+    if (url.endsWith('/repos/me/facet-data')) return r.fulfill({ json: { full_name: 'me/facet-data', private: true, default_branch: 'main' }, headers: cors })
+    trees++
+    return r.fulfill({ status, json: { tree: [] }, headers: cors })
+  })
+  await page.clock.install()
+  await page.goto('#/settings')
+  await page.locator('.sync-form input').fill('test-key-that-is-long-enough')
+  await page.locator('.sync-form button').click()
+  await expect(page.getByText('Синхронизировано только что')).toBeVisible()
+  await expect(page.locator('.side .flag')).toHaveCount(0)
+  await page.goto('#/algs')
+  const before = trees
+  await page.clock.runFor(310_000)
+  await expect.poll(() => trees).toBeGreaterThan(before)
+  status = 401 // the key was revoked
+  await page.clock.runFor(310_000)
+  await expect(page.locator('.side .flag')).toBeVisible()
+  await page.screenshot({ path: test.info().outputPath('flag.png') })
+  await expect(page.getByRole('link', { name: 'Настройки' })).toContainText('Синхронизация остановилась')
+  errors.length = 0
+})

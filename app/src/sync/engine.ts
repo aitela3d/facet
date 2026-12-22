@@ -12,6 +12,8 @@ export class SyncFail extends Error {
 class Stale extends Error {}
 /** Troubles that pass by themselves. */
 export const PASSING: readonly SyncError[] = ['offline', 'limit', 'server', 'conflict']
+/** Troubles that stay until the user does something. */
+export const needsUser = (e: SyncError | null) => e !== null && !PASSING.includes(e)
 export interface SyncStatus { state: 'off' | 'idle' | 'busy' | 'error'; error: SyncError | null; lastSync: number | null }
 
 interface Meta { repo: string; branch: string; etag: string | null; shas: Record<string, string>; lastSync: number | null }
@@ -54,10 +56,18 @@ export class SyncEngine {
   get repo() { return this.meta?.repo ?? null }
 
   async init(): Promise<void> {
-    if (!this.meta) return
-    this.token = await this.store.backend.getToken().catch(() => null)
-    if (this.token) this.set({ state: 'idle', lastSync: this.meta.lastSync })
-    else this.set({ state: 'error', error: 'token', lastSync: this.meta.lastSync })
+    if (this.meta) await this.readKey()
+  }
+
+  /** Takes the saved key. "The system did not give it" and "there is no key" are different troubles. */
+  async readKey(): Promise<void> {
+    const epoch = this.epoch
+    let token: string | null = null
+    let error: SyncError = 'token'
+    try { token = await this.store.backend.getToken() } catch (e) { if (e instanceof Error && e.message === 'keychain') error = 'keychain' }
+    if (epoch !== this.epoch || !this.meta) return // another key was pasted meanwhile
+    this.token = token
+    this.set({ ...(token ? { state: 'idle', error: null } : { state: 'error', error }), lastSync: this.meta.lastSync })
   }
 
   /** Checks the key, finds the private repository of its owner and remembers both. */

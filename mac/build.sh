@@ -11,5 +11,8 @@ sed "s/__VERSION__/$VERSION/" mac/Info.plist > "$OUT/Contents/Info.plist"
 [ -f mac/AppIcon.icns ] && cp mac/AppIcon.icns "$OUT/Contents/Resources/"
 cp -R app/dist "$OUT/Contents/Resources/web"
 rm -f "$OUT/Contents/Resources/web/"{sw.js,registerSW.js} "$OUT/Contents/Resources/web/"workbox-*.js
-codesign --force --sign - --identifier app.facet.mac "$OUT"
+# macOS ties the saved sync key to the signature. A personal Xcode signature stays the same from build to build;
+# without one the app is signed ad hoc and the key has to be allowed again after every update.
+SIGN=$(security find-identity -v -p codesigning | awk '/Apple Development/ { print $2; exit }')
+codesign --force --timestamp=none --sign "${SIGN:--}" --identifier app.facet.mac "$OUT"
 echo "$OUT"

@@ -70,6 +70,7 @@ svg.net { display: block; width: 100%; height: auto }
 .nav .icon { color: var(--muted) }
 .nav:hover { background: var(--hover) }
 .nav[aria-current] { background: var(--soft); color: var(--accent); font-weight: 600 } .nav[aria-current] .icon { color: inherit }
+.flag { width: 8px; height: 8px; border-radius: 50%; background: var(--bad); flex: none } .nav .flag { margin-left: auto } .tabs .flag { position: absolute; top: 5px; left: calc(50% + 9px) }
 .nav.quiet { color: var(--muted); font-size: 13px }
 .main { overflow-y: auto; overflow-x: hidden; min-width: 0; overscroll-behavior: contain; scrollbar-gutter: stable }
 .page { max-width: 980px; margin: 0 auto; padding: 40px 36px 64px; display: flex; flex-direction: column; gap: 26px }
@@ -131,7 +132,7 @@ dialog::backdrop { background: rgb(0 0 0 / .34) } dialog .actions { display: fle
   .app { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto }
   .side { display: none }
   .tabs { display: grid; grid-template-columns: repeat(5, 1fr); border-top: 1px solid var(--border); background: var(--bg); padding: 4px 4px calc(2px + var(--safe-b)) }
-  .tabs a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 48px; font-size: 10.5px; font-weight: 550; color: var(--muted); border-radius: 10px } .tabs a .icon { width: 23px; height: 23px }
+  .tabs a { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 48px; font-size: 10.5px; font-weight: 550; color: var(--muted); border-radius: 10px } .tabs a .icon { width: 23px; height: 23px }
   .tabs a[aria-current] { color: var(--accent) }
   .main { scrollbar-gutter: auto }
   /* A solid strip under the status bar: without it new iOS versions blur the top of the page. It must be at least 12px high and catch touches, or iOS ignores it. */

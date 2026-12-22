@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, type MouseEvent } from 'react'
 import { useI18n, type Key } from './i18n'
 import { isMacApp, native } from './platform'
 import { useRoute, type Section } from './router'
@@ -10,6 +10,8 @@ import { StatsScreen } from './screens/Stats'
 import { TimerScreen } from './screens/Timer'
 import { TrainScreen } from './screens/Train'
 import { store, useStore } from './store'
+import { useSync } from './sync'
+import { needsUser } from './sync/engine'
 import { Icon, Page, ToastHost } from './ui/kit'
 import { Gem } from './ui/icons'
 
@@ -34,10 +36,21 @@ export function App() {
     for (const s of ['timer', 'train', 'algs', 'stats', 'learn'] as const) labels[s] = t(`nav.${s}`)
     void native('menu', { labels }).catch(() => {})
   }, [lang])
-  const link = (s: Section, current: boolean, cls = 'nav') => <a key={s} href={`#/${s}`} className={cls} aria-current={current ? 'page' : undefined}><Icon name={s} />{t(navKey(s))}</a>
+  // On the Mac the window is held by any empty place at its top or in the side bar. Buttons there stay buttons.
+  const hold = (e: MouseEvent) => {
+    const el = e.target as Element
+    if (!isMacApp || e.button !== 0 || el.closest('a, button, input, select, textarea, label, summary, dialog, tr, [role=img]')) return
+    if (e.clientY > 56 && !el.closest('.side')) return
+    e.preventDefault()
+    void native(e.detail === 2 ? 'zoom' : 'drag', {}).catch(() => {})
+  }
+  // A stopped sync must not stay unnoticed until somebody looks into the settings.
+  const stopped = needsUser(useSync().error)
+  const flag = (s: Section) => stopped && s === 'settings' && <span className="flag"><span className="vh">{t('sync.attention')}</span></span>
+  const link = (s: Section, current: boolean, cls = 'nav') => <a key={s} href={`#/${s}`} className={cls} aria-current={current ? 'page' : undefined}><Icon name={s} />{t(navKey(s))}{flag(s === 'more' ? 'settings' : s)}</a>
   return (<>
     <div className="top-strip" aria-hidden="true" />
-    <div className="app">
+    <div className="app" onMouseDown={hold}>
       <nav className="side" aria-label={t('nav.label')}>
         <div className="brand"><Gem size={19} />Facet</div>
         {MAIN.map((s) => link(s, s === section))}
@@ -55,7 +68,7 @@ export function App() {
         {section === 'other' && <OtherScreen args={args} />}
         {section === 'more' && (
           <Page title={t('nav.more')} narrow>
-            <div className="list">{(['learn', 'settings'] as const).map((s) => <a key={s} className="li" href={`#/${s}`}><Icon name={s} /><span className="grow">{t(navKey(s))}</span><Icon name="next" /></a>)}</div>
+            <div className="list">{(['learn', 'settings'] as const).map((s) => <a key={s} className="li" href={`#/${s}`}><Icon name={s} /><span className="grow">{t(navKey(s))}</span>{flag(s)}<Icon name="next" /></a>)}</div>
             <a className="li muted small" href="#/other"><Icon name="other" /><span className="grow">{t('nav.other')}</span></a>
           </Page>
         )}

@@ -57,7 +57,12 @@ function warm(ac: AudioContext) {
 export function unlock() {
   if (!getPrefs().sound) return
   try {
-    ctx ??= new AudioContext({ latencyHint: 'interactive' })
+    if (!ctx) {
+      // On iPhone: do not stop the user's music, and stay silent when the ringer is off.
+      const session = (navigator as { audioSession?: { type: string } }).audioSession
+      if (session) session.type = 'ambient'
+      ctx = new AudioContext({ latencyHint: 'interactive' })
+    }
     if (ctx.state !== 'running') void ctx.resume().catch(() => {})
     warm(ctx)
   } catch { /* no audio on this device */ }

@@ -4,6 +4,7 @@ import { App } from './App'
 import { t } from './i18n'
 import { isMacApp } from './platform'
 import { applyLook } from './prefs'
+import { register } from './pwa'
 import { store } from './store'
 import { NewerDataError } from './store/store'
 import { startSync } from './sync'
@@ -28,7 +29,7 @@ async function start() {
   if (!isMacApp) {
     // Asks the browser not to throw the data away when space runs low.
     void navigator.storage?.persist?.().catch(() => false)
-    if (import.meta.env.PROD) void import('./pwa').then((m) => m.register())
+    if (import.meta.env.PROD) register()
   }
 }
 void start()

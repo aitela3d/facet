@@ -161,7 +161,9 @@ export class MacBackend implements Backend {
     this.files.clear()
     this.kv = {}
   }
-  async getToken() { return (await this.call<string | null>('keyGet')) || null }
+  async getToken() {
+    try { return (await this.call<string | null>('keyGet')) || null } catch { throw new Error('keychain') }
+  }
   async setToken(token: string | null) {
     if (!token) await this.call('keyDelete')
     else if (!(await this.call<boolean>('keySet', { value: token }))) throw new Error('keychain')
