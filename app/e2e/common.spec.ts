@@ -35,3 +35,34 @@ for (const lang of ['ru', 'en']) test(`every page opens and nothing is cut (${la
     expect(bad, p).toEqual([])
   }
 })
+
+test('sound effects: play when on, complete silence when off', async ({ page }) => {
+  await page.addInitScript(() => {
+    const w = window as unknown as { __n: number; __cut: number }
+    w.__n = 0; w.__cut = 0
+    const { start, stop } = AudioBufferSourceNode.prototype
+    AudioBufferSourceNode.prototype.start = function (...a: []) { w.__n++; return start.apply(this, a) }
+    AudioBufferSourceNode.prototype.stop = function (...a: []) { w.__cut++; return stop.apply(this, a) }
+  })
+  const count = () => page.evaluate(() => (window as unknown as { __n: number }).__n)
+  await page.goto('#/settings')
+  const names = page.locator('.li.sound [role=radio]')
+  await expect(names).toHaveText([/^Дерево/, /^Клавиша/, /^Фетр/])
+  await expect(names.first()).toHaveAttribute('aria-checked', 'true')
+  await names.nth(2).click()
+  await expect.poll(count).toBeGreaterThan(0)
+  await page.getByRole('button', { name: 'Послушать: Клавиша' }).click()
+  await page.waitForTimeout(300)
+  const sw = page.getByRole('switch', { name: 'Звуковые эффекты' })
+  await sw.click()
+  const n = await count()
+  await page.waitForTimeout(1900) // the rest of the demo must not sound either
+  await page.getByRole('switch', { name: 'Инспекция' }).click()
+  expect(await count()).toBe(n)
+  await expect(names).toHaveCount(0)
+  await page.reload()
+  await expect(sw).toHaveAttribute('aria-checked', 'false')
+  await sw.click()
+  await expect.poll(count).toBeGreaterThan(0)
+  await expect(names.nth(2)).toHaveAttribute('aria-checked', 'true')
+})

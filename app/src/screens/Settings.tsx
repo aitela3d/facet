@@ -3,7 +3,7 @@ import { version } from '../../package.json'
 import { exportCsv, exportJson, parseImport, saveFile } from '../data/transfer'
 import { useI18n } from '../i18n'
 import { ACCENTS, HOLDS, SOUND_SETS, getPrefs, setPrefs, usePrefs } from '../prefs'
-import { play, unlock } from '../sound'
+import { hush, play, unlock } from '../sound'
 import { setShared, shared, solves, store, useStore } from '../store'
 import { sync, syncNow, useSync } from '../sync'
 import { Btn, Dialog, Page, Seg, Switch, toast } from '../ui/kit'
@@ -43,7 +43,7 @@ export function SettingsScreen() {
       </Group>
 
       <Group title={t('set.sound')}>
-        <Row label={t('set.soundOn')}><Switch label={t('set.soundOn')} value={p.sound} onChange={(sound) => { setPrefs({ sound }); if (sound) { unlock(); play('toggle') } }} /></Row>
+        <Row label={t('set.soundOn')} note={t('set.soundOnNote')}><Switch label={t('set.soundOn')} value={p.sound} onChange={(sound) => { setPrefs({ sound }); if (sound) { unlock(); play('toggle') } else hush() }} /></Row>
         {p.sound && <>
           <Row label={t('set.volume')}><input type="range" min="0" max="1" step="0.05" value={p.volume} aria-label={t('set.volume')} onChange={(e) => setPrefs({ volume: Number(e.target.value) })} onPointerUp={() => play('stop')} onKeyUp={() => play('stop')} /></Row>
           <div role="radiogroup" aria-label={t('set.soundSet')}>{SOUND_SETS.map((x) => (
@@ -64,7 +64,7 @@ export function SettingsScreen() {
 }
 
 function demo(set: (typeof SOUND_SETS)[number]) {
-  ;(['press', 'ready', 'stop', 'record'] as const).forEach((e, i) => setTimeout(() => play(e, { set, force: true }), 160 + i * 340))
+  ;(['toggle', 'ready', 'stop', 'record'] as const).forEach((e, i) => setTimeout(() => play(e, set), 200 + i * 480))
 }
 
 export function ago(ms: number, t: ReturnType<typeof useI18n>['t']): string {

@@ -5,7 +5,7 @@ export type Lang = 'ru' | 'en'
 export type Theme = 'system' | 'light' | 'dark'
 export const ACCENTS = ['ruby', 'sapphire', 'malachite', 'tourmaline', 'amethyst'] as const
 export type Accent = (typeof ACCENTS)[number]
-export const SOUND_SETS = ['stone', 'wood', 'drop'] as const
+export const SOUND_SETS = ['wood', 'key', 'felt'] as const
 export type SoundSet = (typeof SOUND_SETS)[number]
 export const HOLDS = [0, 300, 550] as const
 
@@ -24,7 +24,7 @@ export interface Prefs {
   stageGoal: 20 | 30
 }
 export const DEFAULT_PREFS: Prefs = {
-  lang: 'ru', theme: 'system', accent: 'ruby', sound: true, soundSet: 'stone', volume: 0.7,
+  lang: 'ru', theme: 'system', accent: 'ruby', sound: true, soundSet: 'wood', volume: 0.7,
   inspection: true, hold: 300, hideTime: false, stages: false, stageGoal: 30,
 }
 

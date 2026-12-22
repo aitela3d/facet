@@ -11,9 +11,9 @@ import { format } from '../src/i18n'
 import { ru } from '../src/i18n/ru'
 import { EXAM_SIZE, MOVE_LEVELS, MOVE_POOL, algPool, algQuestions, moveQuestions } from '../src/learn/exam'
 import { movesOf, parseBlocks, splitLessons } from '../src/learn/markdown'
-import { DEFAULT_PREFS, SOUND_SETS } from '../src/prefs'
+import { DEFAULT_PREFS, SOUND_SETS, cleanPrefs } from '../src/prefs'
 import { stateBefore } from '../src/screens/Other'
-import { design, type SoundEvent } from '../src/sound'
+import { EVENTS, PEAK, loudness, make, type Material, type SoundEvent } from '../src/sound/material'
 import type { Rec } from '../src/store/types'
 
 const file = (p: string) => readFileSync(new URL(p, import.meta.url), 'utf8')
@@ -127,20 +127,44 @@ describe('exams', () => {
 })
 
 describe('sounds', () => {
-  const EVENTS: SoundEvent[] = ['press', 'toggle', 'ready', 'stop', 'record', 'right', 'wrong', 'inspect8', 'inspect12']
-  it('stay within the limits', () => {
-    for (const s of SOUND_SETS) for (const e of EVENTS) {
-      const tones = design(s, e)
-      for (const n of tones) {
-        expect(n.ms).toBeGreaterThanOrEqual(40)
-        expect(n.ms).toBeLessThanOrEqual(140)
-        expect(n.attack).toBeGreaterThanOrEqual(4)
-        expect(n.level).toBeLessThanOrEqual(1)
-        expect(Math.max(n.from, n.to)).toBeLessThan(1800)
-      }
-      const total = Math.max(...tones.map((n) => (n.at ?? 0) + n.ms))
-      expect(total).toBeLessThanOrEqual(e === 'record' ? 400 : 280)
+  const RATE = 48000
+  const db = (x: number) => 20 * Math.log10(x)
+  const each = (f: (set: Material, e: SoundEvent, ch: [Float32Array, Float32Array]) => void) => { for (const s of SOUND_SETS) for (const e of EVENTS) f(s, e, make(s, e, RATE)) }
+  it('are clean: no overload, no clicks at the ends, no broken numbers', () => each((s, e, ch) => {
+    for (const c of ch) {
+      expect(c.every(Number.isFinite), `${s} ${e}`).toBe(true)
+      const peak = c.reduce((a, v) => Math.max(a, Math.abs(v)), 0)
+      expect(peak).toBeLessThanOrEqual(PEAK + 1e-6)
+      expect(peak).toBeGreaterThan(0.01)
+      expect(Math.abs(c[c.length - 1]!)).toBe(0)
     }
+  }))
+  it('are short, except for the record', () => each((s, e, [l]) => {
+    const peak = l.reduce((a, v) => Math.max(a, Math.abs(v)), 0)
+    const end = l.findLastIndex((v) => Math.abs(v) > peak / 10) / RATE
+    expect(end, `${s} ${e}`).toBeLessThan(e === 'record' ? 0.45 : 0.3)
+  }))
+  it('sets are equally loud, and a button is quieter than the end of a solve', () => {
+    for (const e of EVENTS) {
+      const v = SOUND_SETS.map((s) => loudness(make(s, e, RATE), RATE))
+      expect(Math.max(...v) - Math.min(...v), e).toBeLessThan(3)
+    }
+    for (const s of SOUND_SETS) expect(loudness(make(s, 'stop', RATE), RATE) - loudness(make(s, 'press', RATE), RATE)).toBeGreaterThan(3)
+    expect(db(PEAK)).toBeLessThan(-8)
+  })
+  it('touches are never a single electronic tone and never repeat exactly', () => {
+    for (const s of SOUND_SETS) {
+      expect(make(s, 'press', RATE, 1)[0]).not.toEqual(make(s, 'press', RATE, 2)[0])
+      const x = make(s, 'press', RATE)[0].subarray(0, 4096)
+      const p: number[] = []
+      for (let k = 8; k < 400; k++) { let a = 0, b = 0; x.forEach((v, i) => { const w = (2 * Math.PI * k * i) / 4096; a += v * Math.cos(w); b += v * Math.sin(w) }); p.push(a * a + b * b) }
+      const at = p.indexOf(Math.max(...p))
+      expect(p.slice(Math.max(0, at - 2), at + 3).reduce((a, b) => a + b) / p.reduce((a, b) => a + b), s).toBeLessThan(0.5)
+    }
+  })
+  it('an old choice of a removed set becomes wood', () => {
+    expect(cleanPrefs({ soundSet: 'stone' }).soundSet).toBe('wood')
+    expect(cleanPrefs({ soundSet: 'drop', sound: false })).toMatchObject({ soundSet: 'wood', sound: false })
   })
 })
 
