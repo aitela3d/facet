@@ -1,6 +1,6 @@
 import { uuid } from '../platform'
 import type { Backend, KV } from './backend'
-import { SCHEMA, isRec, monthOf, newer, type Payloads, type Rec, type RecType } from './types'
+import { CLEARED, SCHEMA, isRec, isResult, isVoid, monthOf, newer, type Payloads, type Rec, type RecType } from './types'
 
 /** Step N turns records of version N into version N+1. A backup is made before the first step. */
 export const MIGRATIONS: Record<number, (records: Rec[]) => Rec[]> = {}
@@ -20,6 +20,8 @@ export class Store {
   private subs = new Set<() => void>()
   private pendingRecs = new Map<string, Rec>()
   private pendingKv: KV = {}
+  private pendingDrop = new Set<string>()
+  private pendingBackup: string | null = null
   private writing: Promise<void> | null = null
   private retry: ReturnType<typeof setTimeout> | undefined
   private channel: BroadcastChannel | null = null
@@ -49,10 +51,14 @@ export class Store {
     this.sum = 0
     for (const r of this.recs.values()) this.sum += stamp(r)
     this.restored = loaded.restored ?? []
+    this.deviceId = typeof this.kv.deviceId === 'string' ? this.kv.deviceId : ''
+    // The app was closed in the middle of clearing, or a damaged file came back from an older copy.
+    const whole = this.sum
+    const shorter = this.purge()
+    if (this.pendingDrop.size) this.setKv({ ...shorter, sum: this.sum })
     // Records went back in time (a restored file, a damaged entry): what sync has "already read" must be read again,
     // otherwise the shorter local file would replace the full one in the sync copy.
-    if (typeof this.kv.sum === 'number' && this.kv.sum !== this.sum) this.setKv({ sum: this.sum, ...this.rereadSync() })
-    this.deviceId = typeof this.kv.deviceId === 'string' ? this.kv.deviceId : ''
+    if (typeof this.kv.sum === 'number' && this.kv.sum !== this.sum && this.kv.sum !== whole) this.setKv({ sum: this.sum, ...this.rereadSync() })
     if (!this.deviceId || this.kv.schema !== SCHEMA) {
       this.deviceId ||= uuid()
       this.setKv({ deviceId: this.deviceId, schema: SCHEMA })
@@ -100,7 +106,8 @@ export class Store {
   private write<T extends RecType>(r: { id: string; type: T; payload: Payloads[T]; deleted: boolean }): Rec<T> {
     const old = this.recs.get(r.id)
     // Always later than the version it replaces, even if the clock of another device runs ahead.
-    const updatedAt = Math.max(this.now(), (old?.updatedAt ?? 0) + 1)
+    // And later than the last clearing, otherwise it would count as cleared.
+    const updatedAt = Math.max(this.now(), (old?.updatedAt ?? 0) + 1, this.clearedAt + 1)
     const rec = { id: r.id, type: r.type, updatedAt, deleted: r.deleted, dev: this.deviceId, payload: r.payload } as Rec<T>
     const dirty: KV = { [DIRTY + monthOf(updatedAt)]: uuid() }
     // The old version leaves the file of its month.
@@ -120,8 +127,25 @@ export class Store {
   /** Records and their "to be sent" marks go to the disk in one step. */
   private commit(records: Rec[], kv: KV = {}) {
     for (const r of records) { this.hold(r); this.pendingRecs.set(r.id, r) }
+    if (records.some((r) => r.id === CLEARED)) kv = { ...kv, ...this.purge() }
     this.channel?.postMessage({ records })
     this.setKv({ ...kv, sum: this.sum })
+  }
+  private get clearedAt() { return this.recs.get(CLEARED)?.updatedAt ?? 0 }
+  /** Takes out everything the last clearing has made void. Returns the marks of own files that got shorter. */
+  private purge(persist = true): KV {
+    const at = this.clearedAt
+    const dirty: KV = {}
+    for (const r of this.recs.values()) {
+      if (!isVoid(r, at)) continue
+      this.recs.delete(r.id)
+      this.sum -= stamp(r)
+      this.revs[r.type] = (this.revs[r.type] ?? 0) + 1
+      this.pendingRecs.delete(r.id)
+      if (r.dev === this.deviceId) dirty[DIRTY + monthOf(r.updatedAt)] ??= uuid()
+      if (persist) { this.pendingDrop.add(r.id); this.pendingBackup = 'before-clear' }
+    }
+    return dirty
   }
   private rereadSync(): KV {
     const m = this.kv.sync
@@ -131,11 +155,15 @@ export class Store {
   /** Takes records from another device or a file. Returns how many of them were news. */
   merge(incoming: unknown[], opts: { own?: boolean } = {}): number {
     const seen = new Map<string, Rec>()
+    const at = this.clearedAt
     for (const x of incoming) {
       if (!isRec(x)) continue
       const old = seen.get(x.id) ?? this.recs.get(x.id)
-      const next = opts.own ? { ...x, dev: this.deviceId } : x
-      if (old && (opts.own ? old.updatedAt >= x.updatedAt : newer(old, next) === old)) continue
+      // Before the clearing. From another device: it does not know yet. From a file: the user wants it back.
+      const late = isVoid(x, at)
+      if (opts.own ? x.id === CLEARED : late) continue
+      const next = opts.own ? { ...x, dev: this.deviceId, updatedAt: late ? at + 1 : x.updatedAt } : x
+      if (old && (opts.own ? old.updatedAt >= next.updatedAt : newer(old, next) === old)) continue
       seen.set(x.id, next)
     }
     const news = [...seen.values()]
@@ -161,7 +189,7 @@ export class Store {
 
   /* ---- Persistence: starts at once, never drops anything that failed to save ---- */
 
-  private get pending() { return this.pendingRecs.size > 0 || Object.keys(this.pendingKv).length > 0 }
+  private get pending() { return this.pendingRecs.size > 0 || this.pendingDrop.size > 0 || Object.keys(this.pendingKv).length > 0 }
   private schedule() {
     if (this.writing || !this.pending) return
     this.writing = this.drain().then((ok) => {
@@ -175,15 +203,24 @@ export class Store {
     while (this.pending) {
       const recs = this.pendingRecs
       const kv = this.pendingKv
+      const drop = [...this.pendingDrop].filter((id) => !this.recs.has(id))
+      let backup = this.pendingBackup
       this.pendingRecs = new Map()
       this.pendingKv = {}
+      this.pendingDrop = new Set()
+      this.pendingBackup = null
       try {
+        // First a copy, then the mark "cleared", then the clearing itself: stopped anywhere, it is finished at the next start.
+        if (backup) { await this.backend.backup(backup); backup = null }
         await this.backend.save([...recs.values()], kv)
+        if (drop.length) await this.backend.drop(drop)
         if (this.saveError) { this.saveError = false; this.bump() }
       } catch {
         // Newer changes made meanwhile win over the ones that failed.
         this.pendingRecs = new Map([...recs, ...this.pendingRecs])
         this.pendingKv = { ...kv, ...this.pendingKv }
+        for (const id of drop) this.pendingDrop.add(id)
+        this.pendingBackup ??= backup
         this.saveError = true
         this.bump()
         clearTimeout(this.retry)
@@ -209,8 +246,10 @@ export class Store {
     for (const r of m.records ?? []) {
       if (!isRec(r)) continue
       const old = this.recs.get(r.id)
-      if (old && newer(old, r) === old) continue
+      if (isVoid(r, this.clearedAt) || (old && newer(old, r) === old)) continue
       this.hold(r)
+      // The disk is the business of the tab where it happened.
+      if (r.id === CLEARED) this.purge(false)
       // A new mark, so that a sending already under way in this tab does not clear it.
       if (r.dev === this.deviceId) kv[DIRTY + monthOf(r.updatedAt)] ??= uuid()
     }
@@ -237,6 +276,25 @@ export class Store {
     return out.sort((a, b) => a.updatedAt - b.updatedAt || (a.id < b.id ? -1 : 1))
   }
 
+  /**
+   * Start from zero on every device. Solves, attempts, formula marks and exams go; options, own formulas and sync stay.
+   * Throws if it could not be written to the disk.
+   */
+  async clear(): Promise<void> {
+    if (!(await this.flush())) throw new Error('disk')
+    const at = Math.max(this.now(), this.clearedAt + 1)
+    const mark = { id: CLEARED, type: 'setting', updatedAt: at, deleted: false, dev: this.deviceId, payload: { key: 'cleared', value: at } } as Rec
+    // Written by a clock that runs ahead: the mark does not reach them, so they are deleted one by one.
+    const ahead = [...this.recs.values()].filter((r) => isResult(r) && !r.deleted && r.updatedAt > at)
+      .map((r): Rec => ({ ...r, deleted: true, dev: this.deviceId, updatedAt: r.updatedAt + 1 }))
+    const dirty: KV = {}
+    for (const r of [mark, ...ahead]) dirty[DIRTY + monthOf(r.updatedAt)] ??= uuid()
+    this.commit([mark, ...ahead], dirty)
+    this.bump()
+    this.onLocalChange?.()
+    if (!(await this.flush())) throw new Error('disk')
+  }
+
   /** Clears this device. It comes back as a new device, so nothing in the sync copy is touched. */
   async wipe(): Promise<void> {
     await this.flush()
@@ -246,6 +304,8 @@ export class Store {
     this.kv = {}
     this.pendingRecs.clear()
     this.pendingKv = {}
+    this.pendingDrop.clear()
+    this.pendingBackup = null
     this.deviceId = uuid()
     this.setKv({ deviceId: this.deviceId, schema: SCHEMA })
     for (const t of ['solve', 'attempt', 'status', 'alg', 'exam', 'setting'] as const) this.revs[t] = (this.revs[t] ?? 0) + 1

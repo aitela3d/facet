@@ -8,6 +8,8 @@ export interface Backend {
   load(): Promise<Loaded>
   /** kv values of undefined delete the entry. Records and kv are written together. */
   save(records: Rec[], kv: KV): Promise<void>
+  /** Takes records out for good. Only after a backup. */
+  drop(ids: readonly string[]): Promise<void>
   /** A copy of everything, made before anything risky. */
   backup(label: string): Promise<void>
   wipe(): Promise<void>
@@ -73,6 +75,14 @@ export class IdbBackend implements Backend {
       for (const r of records) rs.put(r)
       const ks = tx.objectStore('kv')
       for (const [k, v] of Object.entries(kv)) if (v === undefined) ks.delete(k); else ks.put(v, k)
+      await end
+    })
+  }
+  drop(ids: readonly string[]) {
+    return this.run(async (db) => {
+      const tx = db.transaction('records', 'readwrite', { durability: 'strict' })
+      const end = done(tx)
+      for (const id of ids) tx.objectStore('records').delete(id)
       await end
     })
   }
@@ -153,6 +163,15 @@ export class MacBackend implements Backend {
     for (const name of touched) files.push([name, JSON.stringify([...this.files.get(name)!.values()])])
     if (files.length) await this.call('write', { files })
   }
+  async drop(ids: readonly string[]) {
+    const gone = new Set(ids)
+    const short = [...this.files].filter(([, m]) => ids.some((id) => m.has(id)))
+      .map(([name, m]) => [name, new Map([...m].filter(([id]) => !gone.has(id)))] as const)
+    if (!short.length) return
+    await this.call('write', { files: short.map(([name, m]) => [name, JSON.stringify([...m.values()])]) })
+    // Only after the disk agreed: a failed attempt is repeated in full.
+    for (const [name, m] of short) this.files.set(name, m)
+  }
   async backup(label: string) { await this.call('backup', { label }) }
   async wipe() {
     await this.call('backup', { label: 'before-wipe' })
@@ -184,7 +203,14 @@ export class MemoryBackend implements Backend {
     for (const r of records) this.records.set(r.id, structuredClone(r))
     for (const [k, v] of Object.entries(kv)) if (v === undefined) delete this.kv[k]; else this.kv[k] = structuredClone(v)
   }
-  async backup(label: string) { this.backups.push(label) }
+  async drop(ids: readonly string[]) {
+    if (this.fail) throw new Error('disk full')
+    for (const id of ids) this.records.delete(id)
+  }
+  async backup(label: string) {
+    if (this.fail) throw new Error('disk full')
+    this.backups.push(label)
+  }
   async wipe() { this.records.clear(); this.kv = {}; this.token = null }
   async getToken() { return this.token }
   async setToken(t: string | null) { this.token = t }

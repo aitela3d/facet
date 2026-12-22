@@ -134,7 +134,8 @@ function SyncGroup() {
 
 function DataGroup() {
   const { t } = useI18n()
-  const [ask, setAsk] = useState(false)
+  const on = useSync().state !== 'off'
+  const [ask, setAsk] = useState<'clear' | 'wipe' | null>(null)
   const [word, setWord] = useState('')
   const file = useRef<HTMLInputElement>(null)
   const day = () => new Date().toLocaleDateString('sv')
@@ -150,20 +151,31 @@ function DataGroup() {
     setPrefs(r.prefs)
     toast(t('data.imported', { n }))
   }
+  const open = (what: 'clear' | 'wipe') => { setWord(''); setAsk(what) }
+  const close = () => setAsk(null)
+  const go = async () => {
+    close()
+    if (ask === 'wipe') { await sync.disconnect(); await store.wipe(); toast(t('data.wiped')); return }
+    try { await store.clear() } catch { toast(t('data.failed')); return }
+    toast(t('data.cleared'))
+    // The other devices should learn about it as soon as possible.
+    void syncNow()
+  }
   return (
     <Group title={t('set.data')}>
       <button type="button" className="li" onClick={() => void save(`facet-${day()}.json`, exportJson(store.everything(), getPrefs()), 'application/json')}><span className="grow">{t('data.json')}<span className="muted small block">{t('data.jsonNote')}</span></span><Icon name="next" /></button>
       <button type="button" className="li" onClick={() => void save(`facet-${day()}.csv`, exportCsv(solves()), 'text/csv')}><span className="grow">{t('data.csv')}<span className="muted small block">{t('data.csvNote')}</span></span><Icon name="next" /></button>
       <button type="button" className="li" onClick={() => file.current?.click()}><span className="grow">{t('data.import')}<span className="muted small block">{t('data.importNote')}</span></span><Icon name="next" /></button>
-      <input ref={file} type="file" accept="application/json,.json" hidden onChange={(e) => { void load(e.target.files?.[0]); e.target.value = '' }} />
-      <button type="button" className="li" style={{ color: 'var(--bad)' }} onClick={() => { setWord(''); setAsk(true) }}>{t('data.wipe')}</button>
-      <Dialog open={ask} onClose={() => setAsk(false)} title={t('data.wipeTitle')} actions={<>
-        <Btn kind="plain" onClick={() => setAsk(false)}>{t('cancel')}</Btn>
-        <Btn kind="danger" disabled={word.trim().toLowerCase() !== t('data.word')} onClick={async () => { setAsk(false); await sync.disconnect(); await store.wipe(); toast(t('data.wiped')) }}>{t('data.wipe')}</Btn>
+      <button type="button" className="li" disabled={!on} onClick={() => open('clear')}><span className="grow"><span style={{ color: on ? 'var(--bad)' : 'var(--muted)' }}>{t('data.clear')}</span><span className="muted small block">{t(on ? 'data.clearNote' : 'data.clearOff')}</span></span></button>
+      <button type="button" className="li" onClick={() => open('wipe')}><span className="grow"><span style={{ color: 'var(--bad)' }}>{t('data.wipe')}</span><span className="muted small block">{t('data.wipeNote')}</span></span></button>
+      <Dialog open={!!ask} onClose={close} title={t(`data.${ask ?? 'wipe'}Title`)} actions={<>
+        <Btn kind="plain" onClick={close}>{t('cancel')}</Btn>
+        <Btn kind="danger" disabled={word.trim().toLowerCase() !== t(`data.${ask ?? 'wipe'}Word`)} onClick={() => void go()}>{t(ask === 'clear' ? 'data.clearGo' : 'data.wipe')}</Btn>
       </>}>
-        <p>{t('data.wipeText')}</p>
-        <label className="stack sm"><span className="muted">{t('data.type', { word: t('data.word') })}</span><input className="field" autoFocus autoCapitalize="off" value={word} onChange={(e) => setWord(e.target.value)} /></label>
+        <p>{t(`data.${ask ?? 'wipe'}Text`)}</p>
+        <label className="stack sm"><span className="muted">{t('data.type', { word: t(`data.${ask ?? 'wipe'}Word`) })}</span><input className="field" autoFocus autoCapitalize="off" value={word} onChange={(e) => setWord(e.target.value)} /></label>
       </Dialog>
+      <input ref={file} type="file" accept="application/json,.json" hidden onChange={(e) => { void load(e.target.files?.[0]); e.target.value = '' }} />
     </Group>
   )
 }

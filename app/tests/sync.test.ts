@@ -326,6 +326,76 @@ describe('sync', () => {
     expect((JSON.parse([...hub.files.values()][0]!) as { records: unknown[] }).records.length).toBe(2)
     expect(a.store.dirtyMonths()).toEqual([])
   })
+  it('clear: both devices and the storage start from zero, sync stays on, new solves add up', async () => {
+    const hub = new FakeHub()
+    const [a, b] = [await device(hub), await device(hub)]
+    await a.sync.connect(KEY); await b.sync.connect(KEY)
+    for (let i = 0; i < 4; i++) { a.store.put('solve', solve(i)); b.store.put('solve', solve(50 + i)) }
+    a.store.put('setting', { key: 'goal', value: 25 }, 'setting:goal')
+    await a.sync.sync(); await b.sync.sync(); await a.sync.sync()
+    // The iPhone was out of reach: one solve before the clearing, one after it.
+    b.store.put('solve', solve(60))
+    await a.store.clear()
+    const after = b.store.put('solve', solve(61))
+    expect(ids(a.store)).toEqual([])
+    expect(await a.sync.sync()).toBe(true)
+    expect(a.sync.connected).toBe(true)
+    expect(await b.sync.sync()).toBe(true)
+    expect(await a.sync.sync()).toBe(true)
+    for (const d of [a, b]) {
+      expect(ids(d.store)).toEqual([after.id])
+      expect(d.store.get<'setting'>('setting:goal')!.payload.value).toBe(25)
+      expect(d.store.dirtyMonths()).toEqual([])
+      expect(d.back.backups).toEqual(['before-clear'])
+      await d.store.flush()
+      expect([...d.back.records.values()].filter((r) => r.type === 'solve').length).toBe(1)
+    }
+    // The files really became short, and a new device sees only the new life.
+    const stored = [...hub.files.values()].flatMap((x) => (JSON.parse(x) as { records: { type: string }[] }).records)
+    expect(stored.filter((r) => r.type === 'solve').length).toBe(1)
+    const c = await device(hub)
+    await c.sync.connect(KEY); await c.sync.sync()
+    expect(ids(c.store)).toEqual([after.id])
+    const more = c.store.put('solve', solve(70))
+    await c.sync.sync(); await a.sync.sync()
+    expect(ids(a.store)).toEqual([after.id, more.id].sort())
+    // Nothing is sent back and forth afterwards.
+    hub.log.length = 0
+    await a.sync.sync(); await b.sync.sync(); await a.sync.sync()
+    expect(hub.log.filter((x) => x.startsWith('PUT'))).toEqual([])
+  })
+  it('clear: files of a device that no longer exists do not bring the past back', async () => {
+    const hub = new FakeHub()
+    const old = await device(hub)
+    await old.sync.connect(KEY); old.store.put('solve', solve(1)); await old.sync.sync()
+    // "Delete all data" on that device, then the key again: the past comes back from the storage…
+    await old.sync.disconnect(); await old.store.wipe()
+    await old.sync.connect(KEY); await old.sync.sync()
+    expect(old.store.all('solve').length).toBe(1)
+    // …and the clearing removes it for good.
+    await old.store.clear(); await old.sync.sync()
+    const c = await device(hub)
+    await c.sync.connect(KEY); await c.sync.sync()
+    expect(ids(c.store)).toEqual([])
+    expect(ids(old.store)).toEqual([])
+  })
+  it('clear on both devices at once, without a network: they agree', async () => {
+    const hub = new FakeHub()
+    const [a, b] = [await device(hub), await device(hub)]
+    await a.sync.connect(KEY); await b.sync.connect(KEY)
+    a.store.put('solve', solve(1)); await a.sync.sync(); await b.sync.sync()
+    hub.offline = true
+    await a.store.clear()
+    const x = a.store.put('solve', solve(2)) // before the second clearing
+    await b.store.clear()
+    const y = b.store.put('solve', solve(3))
+    expect(await a.sync.sync()).toBe(false)
+    hub.offline = false
+    for (const d of [a, b, a, b]) await d.sync.sync({ force: true })
+    expect(ids(a.store)).toEqual([y.id])
+    expect(ids(b.store)).toEqual([y.id])
+    expect(a.store.get(x.id)).toBeUndefined()
+  })
   it('turned off or wiped in the middle: the old run writes nothing more', async () => {
     const hub = new FakeHub()
     const b = await device(hub)

@@ -1,3 +1,5 @@
+import { createHash } from 'node:crypto'
+import type { Page } from '@playwright/test'
 import { digits, expect, openTimer, prefs, rows, seed, solveRecs, test } from './helpers'
 
 test('space: inspection, hold, solve, stop with any key, saved at once', async ({ page }) => {
@@ -230,4 +232,66 @@ test('a stopped sync is visible from every page; an open app looks for news by i
   await page.screenshot({ path: test.info().outputPath('flag.png') })
   await expect(page.getByRole('link', { name: 'Настройки' })).toContainText('Синхронизация остановилась')
   errors.length = 0
+})
+
+// The background worker of the page would go past the imitated GitHub.
+test.describe('two devices', () => {
+test.use({ serviceWorkers: 'block' })
+test('clear with sync kept: starts from zero here and on the other device', async ({ page, browser }) => {
+  // One imitated storage for two devices: no request leaves this computer.
+  const files = new Map<string, string>()
+  const sha = (s: string) => createHash('sha1').update(s).digest('hex')
+  const hub = (p: Page) => p.route('https://api.github.com/**', async (r) => {
+    const headers = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*', 'access-control-allow-methods': '*' }
+    const url = r.request().url()
+    if (r.request().method() === 'OPTIONS') return r.fulfill({ status: 204, headers })
+    if (url.endsWith('/user')) return r.fulfill({ json: { login: 'me' }, headers })
+    if (url.endsWith('/repos/me/facet-data')) return r.fulfill({ json: { full_name: 'me/facet-data', private: true, default_branch: 'main' }, headers })
+    if (url.includes('/git/trees/')) return r.fulfill({ json: { tree: [...files].map(([path, c]) => ({ path, type: 'blob', sha: sha(c) })) }, headers })
+    if (url.includes('/git/blobs/')) return r.fulfill({ body: [...files.values()].find((c) => url.endsWith(sha(c)))!, headers })
+    const text = Buffer.from((r.request().postDataJSON() as { content: string }).content, 'base64').toString()
+    files.set(url.split('/contents/')[1]!, text)
+    return r.fulfill({ json: { content: { sha: sha(text) } }, headers })
+  })
+  const connect = async (p: Page) => {
+    await p.locator('.sync-form input').fill('test-key-that-is-long-enough')
+    await p.locator('.sync-form button').click()
+    await expect(p.getByText('Синхронизировано только что')).toBeVisible()
+  }
+  const clear = (p: Page) => p.getByRole('button', { name: 'Очистить данные (сохранив синхронизацию)' })
+  const other = await (await browser.newContext({ serviceWorkers: 'block' })).newPage()
+  await hub(page); await hub(other)
+  await seed(page, [...solveRecs(12), { id: 'alg:oll-27', type: 'alg', updatedAt: 5, deleted: false, dev: 'test', payload: { caseId: 'oll-27', alg: "R U R' U R U2 R'" } }])
+  await expect(clear(page)).toBeDisabled() // nothing to keep yet
+  await connect(page)
+  await other.goto('#/settings')
+  await connect(other)
+  const file = JSON.stringify({ app: 'facet', v: 1, records: solveRecs(5).map((r) => ({ ...r, id: `own-${r.id}` })) })
+  await other.locator('input[type=file]').setInputFiles({ name: 'x.json', mimeType: 'application/json', buffer: Buffer.from(file) })
+  await expect.poll(async () => (await rows(other)).length).toBe(5)
+  await other.getByRole('button', { name: 'Синхронизировать сейчас' }).click()
+  await expect.poll(() => files.size).toBeGreaterThan(0)
+  await page.getByRole('button', { name: 'Синхронизировать сейчас' }).click()
+  await expect.poll(async () => (await rows(page)).length).toBe(17)
+
+  await clear(page).click()
+  await expect(page.locator('dialog .btn.danger')).toBeDisabled()
+  await page.locator('dialog input').fill('очистить')
+  await page.locator('dialog .btn.danger').click()
+  await expect(page.getByText('Данные очищены, синхронизация осталась')).toBeVisible()
+  await expect.poll(async () => (await rows(page)).length).toBe(0)
+  expect((await rows(page, 'alg')).length).toBe(1)
+  await expect(page.getByText('Синхронизировано только что')).toBeVisible()
+  await expect.poll(() => [...files.values()].some((x) => x.includes('setting:cleared'))).toBe(true)
+
+  await other.getByRole('button', { name: 'Синхронизировать сейчас' }).click()
+  await expect.poll(async () => (await rows(other)).length).toBe(0)
+  await expect.poll(() => [...files.values()].some((x) => x.includes('own-s'))).toBe(false)
+  await other.goto('#/stats')
+  await expect(other.locator('h1')).toBeVisible()
+  await page.reload()
+  await expect(page.getByText(/Синхронизировано/)).toBeVisible()
+  expect((await rows(page)).length).toBe(0)
+  await other.context().close()
+})
 })

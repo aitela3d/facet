@@ -16,6 +16,13 @@ export const REC_TYPES: readonly RecType[] = ['solve', 'attempt', 'status', 'alg
 /** The unit of storage and sync. `dev` is the device that wrote this version. */
 export interface Rec<T extends RecType = RecType> { id: string; type: T; updatedAt: number; deleted: boolean; dev: string; payload: Payloads[T] }
 
+/** What "clear the data" removes. Options and own formulas are not results: they stay. */
+const RESULTS: readonly RecType[] = ['solve', 'attempt', 'status', 'exam']
+/** The record that says "start from zero". Its time is the moment: every result up to it is void on every device. */
+export const CLEARED = 'setting:cleared'
+export const isVoid = (r: Rec, clearedAt: number) => clearedAt > 0 && r.updatedAt <= clearedAt && RESULTS.includes(r.type)
+export const isResult = (r: Rec) => RESULTS.includes(r.type)
+
 export const SCHEMA = 1
 
 const isNum = (x: unknown): x is number => typeof x === 'number' && Number.isFinite(x)

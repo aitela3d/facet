@@ -57,9 +57,112 @@ describe.each(kinds)('storage: %s', (_, kind) => {
     expect(b.everything()).toEqual([])
     expect(b.deviceId).not.toBe(id)
   })
+  it('clear removes the results and keeps the rest; it holds after a restart', async () => {
+    const make = kind()
+    const a = new Store(make())
+    await a.init()
+    const id = a.deviceId
+    for (let i = 0; i < 5; i++) a.put('solve', solve(Date.UTC(2026, i, 5)))
+    a.put('attempt', { at: 1, caseId: 'pll-t', mode: 'speed', ms: 900 })
+    a.put('exam', { at: 1, kind: 'x', score: 1, total: 2 })
+    a.put('status', { caseId: 'pll-t', status: 'known' }, 'status:pll-t')
+    a.put('alg', { caseId: 'pll-t', alg: 'R U' }, 'alg:pll-t')
+    a.put('setting', { key: 'goal', value: 25 }, 'setting:goal')
+    a.setKv({ sync: { repo: 'me/x' } })
+    await a.clear()
+    const fresh = a.put('status', { caseId: 'pll-t', status: 'learning' }, 'status:pll-t')
+    expect(await a.flush()).toBe(true)
+    const b = new Store(make())
+    await b.init()
+    for (const s of [a, b]) {
+      expect(s.everything().map((r) => r.id).sort()).toEqual(['alg:pll-t', 'setting:cleared', 'setting:goal', 'status:pll-t'])
+      expect(s.get('status:pll-t')!.payload).toEqual(fresh.payload)
+    }
+    expect(b.deviceId).toBe(id)
+    expect(b.getKv('sync')).toEqual({ repo: 'me/x' })
+  })
 })
 
 describe('store', () => {
+  it('clearing makes a copy first; a failed one is finished later and loses nothing new', async () => {
+    const f = macFiles()
+    let broken = ''
+    const back = new MacBackend((async (op: string, a: Record<string, unknown> = {}) => {
+      if (op === broken) throw new Error('disk full')
+      f.calls.push(op)
+      if (op === 'load') return { ...f.files }
+      if (op === 'write') for (const [n, c] of a.files as [string, string][]) f.files[n] = c
+      return true
+    }) as never)
+    const s = new Store(back)
+    await s.init()
+    s.put('solve', solve(1)); await s.flush()
+    broken = 'backup'
+    const before = { ...f.files }
+    await expect(s.clear()).rejects.toThrow()
+    expect(f.files).toEqual(before) // no copy, no clearing
+    const late = s.put('solve', solve(2))
+    broken = 'write'
+    expect(await s.flush()).toBe(false)
+    broken = ''
+    f.calls.length = 0
+    expect(await s.flush()).toBe(true)
+    expect(f.calls.includes('backup')).toBe(false) // one copy is enough
+    const again = new Store(f.make())
+    await again.init()
+    expect(again.all('solve').map((r) => r.id)).toEqual([late.id])
+  })
+  it('stopped in the middle of clearing: finished at the next start, sync does not read everything again', async () => {
+    const back = new MemoryBackend()
+    const s = new Store(back)
+    await s.init()
+    const r = s.put('solve', solve(1)); await s.flush()
+    s.setKv({ sync: { repo: 'x', etag: 'e', shas: { a: '1' } } })
+    const drop = back.drop.bind(back)
+    back.drop = async () => { throw new Error('power off') }
+    await expect(s.clear()).rejects.toThrow()
+    expect(back.records.has(r.id)).toBe(true)
+    back.drop = drop
+    const next = new Store(back)
+    await next.init()
+    expect(next.all('solve')).toEqual([])
+    expect(await next.flush()).toBe(true)
+    expect(back.records.has(r.id)).toBe(false)
+    expect((next.getKv('sync') as { etag: string }).etag).toBe('e')
+    expect(next.dirtyMonths().length).toBe(1)
+  })
+  it('export, clear, import gives the results back; the file itself never clears anything', async () => {
+    const s = new Store(new MemoryBackend())
+    await s.init()
+    await s.clear()
+    for (let i = 0; i < 20; i++) s.put('solve', solve(i * 86_400_000))
+    const file = JSON.parse(JSON.stringify(s.everything())) as unknown[]
+    await s.clear()
+    const mine = s.put('solve', solve(7))
+    expect(s.merge(file, { own: true })).toBe(20)
+    expect(s.all('solve').length).toBe(21)
+    expect(s.merge(file, { own: true })).toBe(0)
+    const other = new Store(new MemoryBackend())
+    await other.init()
+    other.put('solve', solve(3))
+    other.merge(file, { own: true })
+    expect(other.all('solve').length).toBe(21)
+    expect(s.get(mine.id)).toBeDefined()
+  })
+  it('a record from a clock that runs ahead is cleared too, a new one with a slow clock stays', async () => {
+    let now = 5000
+    const s = new Store(new MemoryBackend(), () => now)
+    await s.init()
+    s.merge([{ id: 'future', type: 'solve', updatedAt: 9_000_000, deleted: false, dev: 'other', payload: solve(1) }])
+    await s.clear()
+    expect(s.all('solve')).toEqual([])
+    now = 4000
+    const r = s.put('solve', solve(2))
+    await s.clear()
+    expect(s.get(r.id)).toBeUndefined()
+    const kept = s.put('solve', solve(3))
+    expect(s.all('solve').map((x) => x.id)).toEqual([kept.id])
+  })
   it('a failed write is kept and repeated', async () => {
     const back = new MemoryBackend()
     const s = new Store(back)
