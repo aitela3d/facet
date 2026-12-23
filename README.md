@@ -1,10 +1,29 @@
 # Facet
 
-Спокойный таймер и тренажёр для спидкубинга. Работает на Mac и iPhone, без интернета, без рекламы и регистрации.
-*A calm speedcubing timer and trainer for Mac and iPhone. Works offline, no ads, no sign-up. [English below](#english).*
+A calm speedcubing timer and trainer for Mac and iPhone. Works offline, no ads, no sign-up. In English and Russian.
+*Спокойный таймер и тренажёр для спидкубинга. [По-русски ниже](#по-русски).*
 
-![Facet](docs/screenshot.png)
-*Данные на снимке придуманы. The data in the picture is made up.*
+**[Open Facet](https://aitela3d.github.io/facet/)** in the browser, on a phone or a computer.
+
+![Statistics in Facet: best time, averages and a chart of 260 solves](docs/screenshot.png)
+<sub>The data in the picture is made up.</sub>
+
+- **Timer:** random-state scrambles, 15 s inspection, +2 and DNF, split times by stage (cross, F2L, OLL, PLL).
+- **Formulas:** 119 F2L, OLL and PLL cases with pictures, every one checked against a cube model.
+- **Training:** hand speed and case recognition, spaced repetition with FSRS.
+- **Statistics:** ao5, ao12, ao50, ao100, records, charts.
+- **Learning:** short lessons and exams, plus a section for 2×2 and 4×4.
+- **Sync** through your own private GitHub repository `facet-data`. The app has no server.
+
+## Install
+
+**On the iPhone:** open [aitela3d.github.io/facet](https://aitela3d.github.io/facet/) in Safari → **Share** → **Add to Home Screen**.
+
+**On the Mac:** the app is built from source. You need Node.js and Xcode Command Line Tools.
+
+```bash
+cd app && npm ci && cd .. && scripts/build.sh
+```
 
 ## По-русски
 
@@ -15,25 +34,8 @@
 - **Обучение:** короткие уроки и экзамены. Отдельный раздел для 2×2 и 4×4.
 - **Синхронизация** через твой собственный приватный репозиторий на GitHub. Своего сервера у приложения нет.
 
-**На iPhone:** открой страницу приложения в Safari → «Поделиться» → «На экран „Домой“».
+**На iPhone:** открой [страницу приложения](https://aitela3d.github.io/facet/) в Safari → «Поделиться» → «На экран „Домой“». **На Mac:** выполни команду выше.
 
-**На Mac:** нужны Node.js и Xcode Command Line Tools.
+## License
 
-```bash
-cd app && npm ci && cd .. && scripts/build.sh
-```
-
-## English
-
-- **Timer:** random-state scrambles, 15 s inspection, +2 and DNF, split times by stage.
-- **Formulas:** 119 F2L, OLL and PLL cases with pictures, every one checked against a cube model.
-- **Training:** hand speed and recognition, spaced repetition with FSRS.
-- **Statistics:** ao5, ao12, ao50, ao100, records, charts.
-- **Lessons and exams**, plus a section for 2×2 and 4×4.
-- **Sync** through your own private GitHub repository `facet-data`. There is no server.
-
-On iPhone open the app page in Safari → Share → Add to Home Screen. On Mac run the command above.
-
-## Лицензия / Licence
-
-[MIT](LICENSE). Библиотеки и их лицензии / libraries and their licences: [licenses.txt](app/public/licenses.txt).
+[MIT](LICENSE). Libraries and their licenses: [licenses.txt](app/public/licenses.txt).
