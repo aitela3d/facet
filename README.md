@@ -3,7 +3,9 @@
 A calm speedcubing timer and trainer for Mac and iPhone. Works offline, no ads, no sign-up. In English and Russian.
 *Спокойный таймер и тренажёр для спидкубинга. [По-русски ниже](#по-русски).*
 
-**[Open Facet](https://aitela3d.github.io/facet/)** in the browser, on a phone or a computer.
+<a href="https://github.com/aitela3d/facet/releases/latest/download/Facet.dmg"><img alt="Download Facet for Mac" src="https://img.shields.io/badge/Download-Facet%20for%20Mac-2EA043?style=for-the-badge&logo=apple&logoColor=white"></a>
+
+Or **[open Facet](https://aitela3d.github.io/facet/)** in the browser, on a phone or a computer.
 
 ![Statistics in Facet: best time, averages and a chart of 260 solves](docs/screenshot.png)
 <sub>The data in the picture is made up.</sub>
@@ -19,7 +21,12 @@ A calm speedcubing timer and trainer for Mac and iPhone. Works offline, no ads, 
 
 **On the iPhone:** open [aitela3d.github.io/facet](https://aitela3d.github.io/facet/) in Safari → **Share** → **Add to Home Screen**.
 
-**On the Mac:** the app is built from source. You need Node.js and Xcode Command Line Tools.
+**On the Mac** (Apple silicon, macOS 14 or later):
+
+1. Download **[Facet.dmg](https://github.com/aitela3d/facet/releases/latest/download/Facet.dmg)**, open it and drag **Facet** into **Applications**.
+2. Open Facet. The app is free and not notarized by Apple, so the first time macOS stops it: click **Done**, then go to **System Settings → Privacy & Security** and click **Open Anyway**.
+
+Or build it from source. You need Node.js and Xcode Command Line Tools.
 
 ```bash
 cd app && npm ci && cd .. && scripts/build.sh
@@ -34,7 +41,7 @@ cd app && npm ci && cd .. && scripts/build.sh
 - **Обучение:** короткие уроки и экзамены. Отдельный раздел для 2×2 и 4×4.
 - **Синхронизация** через твой собственный приватный репозиторий на GitHub. Своего сервера у приложения нет.
 
-**На iPhone:** открой [страницу приложения](https://aitela3d.github.io/facet/) в Safari → «Поделиться» → «На экран „Домой“». **На Mac:** выполни команду выше.
+**На iPhone:** открой [страницу приложения](https://aitela3d.github.io/facet/) в Safari → «Поделиться» → «На экран „Домой“». **На Mac:** скачай [Facet.dmg](https://github.com/aitela3d/facet/releases/latest/download/Facet.dmg), открой и перетащи Facet в «Программы». При первом запуске: «Готово» → «Системные настройки → Конфиденциальность и безопасность → Всё равно открыть».
 
 ## License
 
